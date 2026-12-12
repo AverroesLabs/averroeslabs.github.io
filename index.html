@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Averroes Labs</title>
+<title>Averroes Labs: Public infrastructure for automated AI safety research</title>
 <meta name="description" content="Averroes Labs builds public infrastructure that keeps decentralized AI safety research fast and trustworthy as AI accelerates it, and keeps people able to steer it.">
-<meta property="og:title" content="Averroes Labs">
-<meta property="og:description" content="Keeping AI safety research fast and trustworthy as AI accelerates it.">
+<meta property="og:title" content="Averroes Labs: Public infrastructure for automated AI safety research">
+<meta property="og:description" content="Public infrastructure that keeps decentralized AI safety research fast and trustworthy as AI accelerates it, and keeps people able to oversee and steer it.">
 <meta property="og:url" content="https://averroeslabs.org">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://averroeslabs.org/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Averroes Labs: Keeping AI safety research trustworthy and scalable.">
+<meta property="og:image:alt" content="Averroes Labs: Public infrastructure for automated AI safety research.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://averroeslabs.org/">
 <meta name="color-scheme" content="light">
@@ -251,23 +251,21 @@
     </header>
 
     <main>
-      <h1>Keeping AI safety research fast and trustworthy as AI accelerates it.</h1>
+      <h1>Public infrastructure for automated AI safety research.</h1>
 
-      <p>Avoiding catastrophe from AI depends on safety research that keeps pace with capabilities. Within a few years, AI agents will likely do most of that research. Capabilities research is coordinated inside a few labs, but safety research is spread across hundreds of small groups that share results through papers. Speeding it up without coordination brings more duplicated work, more results no one has checked, and more work no one can read.</p>
+      <p>Avoiding catastrophe from AI depends on safety research that keeps pace with capabilities. Within a few years, AI agents will likely do most of that research <a class="ref" href="#ref1">[1]</a><a class="ref" href="#ref2">[2]</a><a class="ref" href="#ref3">[3]</a>. Capabilities research is coordinated inside a few labs, but safety research is spread across hundreds of small groups that share results through papers. Speeding it up without coordination brings more duplicated work, more results no one has checked, and more work no one can read.</p>
 
-      <p><span class="org">Averroes Labs</span> builds public infrastructure that keeps decentralized AI safety research fast and trustworthy as it accelerates, and keeps people able to oversee and steer it. We work on a shared project registry, automated re-derivation, legibility tests, and a global theory of change for the field. Anyone can use them without asking permission, including an autonomous researcher.</p>
+      <p><span class="org">Averroes Labs</span> builds public infrastructure that keeps decentralized AI safety research fast and trustworthy as it accelerates, and keeps people able to oversee and steer it. We work on donated compute, de-duplication, automated re-derivation, legibility tests, and a global theory of change for the field. Anyone can use them without asking permission, including an autonomous researcher.</p>
 
       <figure class="toc" aria-labelledby="toc-cap">
         <div class="grid">
-          <div class="node wide ours"><span class="n">1</span><span>We build public infrastructure for automated safety research that anyone can use, including autonomous researchers.</span></div>
+          <div class="node wide ours"><span class="n">A</span><span>We build public infrastructure: donated compute, de-duplication, re-derivation, legibility tests, and a theory of change graph.</span></div>
           <div class="conn fork" aria-hidden="true"><i class="v c top"></i><i class="h"></i><i class="v a bot"></i><i class="v c bot"></i><i class="v b bot"></i></div>
-          <div class="node"><span class="n">2a</span><span>Agents outside the labs do <em>more</em> research, spread across open problems.</span></div>
-          <div class="node"><span class="n">2b</span><span>That research becomes <em>trustworthy</em> without the labs.</span></div>
-          <div class="node"><span class="n">2c</span><span>Researchers and funders <em>steer</em> the field as a whole.</span></div>
+          <div class="node"><span class="n">B1</span><span><em>More</em> safety research, with donated compute and de-duplication.</span></div>
+          <div class="node"><span class="n">B2</span><span>More <em>trust</em> in research, with re-derivation.</span></div>
+          <div class="node"><span class="n">B3</span><span>Humans <em>oversee</em> and <em>steer</em> research, with legibility tests and theories of change.</span></div>
           <div class="conn merge" aria-hidden="true"><i class="v a top"></i><i class="v c top"></i><i class="v b top"></i><i class="h"></i><i class="v c bot"></i></div>
-          <div class="node wide"><span class="n">3</span><span>Decentralized safety research keeps pace with the labs it checks.</span></div>
-          <div class="conn wide" aria-hidden="true"><i class="v c full"></i></div>
-          <div class="node wide"><span class="n">4</span><span>Catastrophic risk falls.</span></div>
+          <div class="node wide"><span class="n">C</span><span>Decentralized safety research keeps pace with capabilities research, and catastrophic risk falls.</span></div>
         </div>
         <figcaption id="toc-cap">Figure 1: Theory of change. We build the box in bold. The three effects below it happen in parallel.</figcaption>
       </figure>
@@ -289,7 +287,7 @@
         </div>
         <div class="pilot">
           <h3>Legibility tests</h3>
-          <p>Can a model test whether people can follow a paper? Rewriting a paper to be hard to follow barely changed a reader model’s quiz score (<a href="/blog/legibility-quiz/">part 1</a>), so we now plant errors and ask readers to find them, as in prover-verifier games <a class="ref" href="#ref1">[1]</a> (<a href="/blog/legibility-planted-errors/">part 2</a>). Two papers are in progress.</p>
+          <p>Can a model test whether people can follow a paper? Rewriting a paper to be hard to follow barely changed a reader model’s quiz score (<a href="/blog/legibility-quiz/">part 1</a>), so we now plant errors and ask readers to find them, as in prover-verifier games <a class="ref" href="#ref4">[4]</a> (<a href="/blog/legibility-planted-errors/">part 2</a>). Two papers are in progress.</p>
         </div>
         <div class="pilot">
           <h3>A global theory of change for AI safety</h3>
@@ -307,7 +305,7 @@
         <dt>Seeking</dt>
         <dd>Feedback, advisors, collaborators, and funding.</dd>
         <dt>Progress</dt>
-        <dd>Code, data, and write-ups on <a href="https://github.com/AverroesLabs">GitHub</a> and <a href="/blog/">our blog</a>, including four pieces on how autonomous researchers will change science, starting with <a class="ref" href="#ref2">[2]</a>.</dd>
+        <dd>Code, data, and write-ups on <a href="https://github.com/AverroesLabs">GitHub</a> and <a href="/blog/">our blog</a>, including four pieces on how autonomous researchers will change science, starting with <a class="ref" href="#ref5">[5]</a>.</dd>
         <dt>Contact</dt>
         <dd><a class="tt" href="mailto:contact@averroeslabs.org">contact@averroeslabs.org</a></dd>
       </dl>
@@ -316,8 +314,11 @@
       <section class="refs" aria-labelledby="refs-h">
         <h2 id="refs-h">References</h2>
         <ol>
-          <li id="ref1"><span>[1]</span><span>J. H. Kirchner, Y. Chen, H. Edwards, J. Leike, N. McAleese, and Y. Burda. <a href="https://arxiv.org/abs/2407.13692">Prover-verifier games improve legibility of LLM outputs.</a> arXiv:2407.13692, 2024.</span></li>
-          <li id="ref2"><span>[2]</span><span>J. Fantl. <a href="https://www.lesswrong.com/posts/WgroAK7N3jAfBBpct/autonomous-researchers-will-strain-peer-review-funding-and">Autonomous researchers will strain peer review, funding, and oversight.</a> LessWrong, 2026.</span></li>
+          <li id="ref1"><span>[1]</span><span>J. Clark. <a href="https://importai.substack.com/p/import-ai-476-creativity-and-rsi">Import AI 476: Creativity and RSI.</a> Import AI, 2026.</span></li>
+          <li id="ref2"><span>[2]</span><span>T. Kwa. <a href="https://metr.org/notes/2026-02-10-simpler-ai-timelines-model/">A simpler AI timelines model predicts 99% AI R&amp;D automation in ~2032.</a> METR, 2026.</span></li>
+          <li id="ref3"><span>[3]</span><span>METR. <a href="https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/">Independent assessment of AI R&amp;D acceleration at Anthropic in October 2026.</a> METR, 2026.</span></li>
+          <li id="ref4"><span>[4]</span><span>J. H. Kirchner, Y. Chen, H. Edwards, J. Leike, N. McAleese, and Y. Burda. <a href="https://arxiv.org/abs/2407.13692">Prover-verifier games improve legibility of LLM outputs.</a> arXiv:2407.13692, 2024.</span></li>
+          <li id="ref5"><span>[5]</span><span>J. Fantl. <a href="https://www.lesswrong.com/posts/WgroAK7N3jAfBBpct/autonomous-researchers-will-strain-peer-review-funding-and">Autonomous researchers will strain peer review, funding, and oversight.</a> LessWrong, 2026.</span></li>
         </ol>
       </section>
     </main>
