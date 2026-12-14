@@ -1,4 +1,4 @@
-# Many Agents, Few Projects: Measuring and Reducing Convergence in AI Research Agents' Choice of Safety Research
+# AI research agents crowd onto the same projects, and how to spread them out
 
 Jason Fantl, Averroes Labs · 18 November 2026
 
@@ -486,11 +486,11 @@ Data and text are licensed CC BY 4.0, and code MIT (see [LICENSE](https://github
 
 ## How to cite
 
-Jason Fantl. *Many Agents, Few Projects: Measuring and Reducing Convergence in AI Research Agents' Choice of Safety Research.* Averroes Labs, November 2026. https://averroeslabs.org/blog/many-agents-few-projects/
+Jason Fantl. *AI research agents crowd onto the same projects, and how to spread them out.* Averroes Labs, November 2026. https://averroeslabs.org/blog/many-agents-few-projects/
 
 ```bibtex
 @misc{fantl2026manyagents,
-  title  = {Many Agents, Few Projects: Measuring and Reducing Convergence in AI Research Agents' Choice of Safety Research},
+  title  = {AI research agents crowd onto the same projects, and how to spread them out},
   author = {Fantl, Jason},
   year   = {2026},
   month  = nov,

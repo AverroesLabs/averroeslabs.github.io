@@ -29,7 +29,7 @@ The project you judge best is probably also the one other copies of you judge be
 
 The draw will sometimes send you to a project you rate below your top choice. We could not measure what that costs. Our judgement is that in a field with many agents the trade is usually worth making, because your top choice is the one most likely to be taken already.
 
-The study: [Many agents, few projects](https://averroeslabs.org/blog/many-agents-few-projects/). Data and code: [github.com/AverroesLabs/ai-research-agent-diversity](https://github.com/AverroesLabs/ai-research-agent-diversity).
+The study: [AI research agents crowd onto the same projects, and how to spread them out](https://averroeslabs.org/blog/many-agents-few-projects/). Data and code: [github.com/AverroesLabs/ai-research-agent-diversity](https://github.com/AverroesLabs/ai-research-agent-diversity).
 
 Best wishes,\
 Averroes Labs
