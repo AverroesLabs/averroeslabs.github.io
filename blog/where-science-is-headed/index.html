@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Jason Fantl, Averroes Labs" />
+  <meta name="dcterms.date" content="2026-12-15" />
+  <title>Let's talk about where science is headed and where we want it to go</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <style>
+  :root{--fg:#1d1d1f;--muted:#5a5a60;--rule:#e2e2e6;--link:#0b5cad;--bg:#fff;--code:#f4f4f6}
+  html{background:var(--bg)}
+  body{color:var(--fg);background:var(--bg);font:18px/1.6 Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;max-width:46rem;margin:0 auto;padding:2.5rem 1rem 5rem}
+  header{margin-bottom:2rem;border-bottom:1px solid var(--rule);padding-bottom:1.2rem}
+  h1.title{font-size:2.1rem;line-height:1.2;margin:0 0 .6rem}
+  .author,.date{margin:0;color:var(--muted);font-size:1rem}
+  h2,h3{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;line-height:1.3}
+  h2{font-size:1.45rem;margin-top:2.6rem}
+  h3{font-size:1.15rem;margin-top:2rem}
+  a{color:var(--link)}
+  img{display:block;max-width:100%;height:auto;margin:1.6rem auto .6rem}
+  p:has(>img:only-child){margin:0}
+  table{border-collapse:collapse;font-size:.85rem;line-height:1.4;margin:1.2rem 0;display:block;overflow-x:auto}
+  th,td{border-bottom:1px solid var(--rule);padding:.4rem .6rem;text-align:left;vertical-align:top}
+  code{background:var(--code);padding:.1em .3em;border-radius:3px;font-size:.85em}
+  pre{background:var(--code);padding:1rem;overflow-x:auto;font-size:.8rem;line-height:1.45;border-radius:4px}
+  pre code{background:none;padding:0}
+  blockquote{margin:1rem 0;padding-left:1rem;border-left:3px solid var(--rule);color:var(--muted)}
+  nav#TOC{font-size:.95rem;border:1px solid var(--rule);border-radius:6px;padding:.6rem 1.2rem;margin:1.5rem 0}
+  nav#TOC ul{padding-left:1.1rem;margin:.3rem 0}
+  nav#TOC>ul>li{margin:.15rem 0}
+  .citebox{background:var(--code);padding:1rem;border-radius:6px}
+  @media (max-width:600px){body{font-size:17px;padding-top:1.5rem}h1.title{font-size:1.6rem}}
+  @media print{body{max-width:none;font-size:11pt}nav#TOC{display:none}a{color:inherit}}
+  .formats{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;font-size:.95rem;margin:.4rem 0 0}
+  details.collapsible{border:1px solid var(--rule);border-radius:6px;padding:.4rem .9rem;margin:1.2rem 0}
+  details.collapsible>summary{cursor:pointer;font-weight:600}
+  details.collapsible[open]>summary{margin-bottom:.6rem}
+
+  </style>
+  <meta name="description" content="AI is separating discovery from human understanding. Most R&amp;D money is motivated by applications, which need discoveries but not human understanding, so I expect most funding to go into automating discovery. I argue we should build scalable alternatives to peer review, keep publications human-readab">
+  <meta name="citation_title" content="Let&#39;s talk about where science is headed and where we want it to go">
+  <meta name="citation_author" content="Fantl, Jason">
+  <meta name="citation_publication_date" content="2026/12/15">
+  <meta name="citation_publisher" content="Averroes Labs">
+  <meta name="citation_pdf_url" content="https://averroeslabs.org/blog/where-science-is-headed.pdf">
+  <link rel="canonical" href="https://averroeslabs.org/blog/where-science-is-headed/">
+  <meta property="og:url" content="https://averroeslabs.org/blog/where-science-is-headed/">
+  <meta property="og:title" content="Let&#39;s talk about where science is headed and where we want it to go">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://averroeslabs.org/blog/where-science-is-headed/fig-1.png">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Let's talk about where science is headed and where we
+want it to go</h1>
+<p class="author">Jason Fantl, Averroes Labs</p>
+<p class="date">15 December 2026</p>
+<p class="formats"><a href="/blog/where-science-is-headed.pdf">PDF</a> · <a href="/blog/where-science-is-headed.md">Markdown</a> · <a href="/blog/">Blog</a></p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#what-is-science" id="toc-what-is-science">What is
+science?</a></li>
+<li><a href="#where-is-science-headed"
+id="toc-where-is-science-headed">Where is science headed?</a></li>
+<li><a href="#what-do-we-want-science-to-look-like"
+id="toc-what-do-we-want-science-to-look-like">What do we want science to
+look like?</a></li>
+<li><a href="#what-should-we-do" id="toc-what-should-we-do">What should
+we do?</a></li>
+<li><a href="#conclusion" id="toc-conclusion">Conclusion</a></li>
+<li><a href="#how-to-cite" id="toc-how-to-cite">How to cite</a></li>
+</ul>
+</nav>
+<p><em>This post was prompted by my attendance at the debate “Is human
+science dead?” at the NeurIPS 2026 workshop “<a
+href="https://aiscik.github.io/">AI &amp; Science: Evolution or
+Extinction?</a>”, and my resulting concern that we need to have more
+conversations around the future of science.</em></p>
+<p>Scientists are watching as their profession is being automated, some
+with dismay, and others with celebration. Their menial tasks are now
+done by the computer, but how far will this go? Just a year ago it was
+typical to hear skepticism about the automation of science. Now, <a
+href="https://www.lesswrong.com/posts/SXH88HHG4kcSdAe3J/quantifying-the-mathocalypse">a
+famous open math problem is solved every few days</a>, and METR
+estimates that Anthropic’s models are improving <a
+href="https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/">about
+twice as fast as before</a> while <a
+href="https://www.anthropic.com/institute/recursive-self-improvement">Claude
+writes most of the company’s code</a>. Conversations are now filled with
+uncertainty.</p>
+<p>We need to talk about AI and science. We should clarify what we
+expect to happen, what we want to happen, and how we can make that
+happen. I believe that AI is separating discovery from understanding.
+Most R&amp;D money is motivated by applications, which require
+discoveries but not human understanding, so I expect most funding will
+go into automating discovery while human understanding diminishes. I
+want a world where we can trust the research being produced and humans
+can steer its direction. We should build scalable alternatives to peer
+review, require publications to be human-readable, and teach our
+scientists to formulate theories of change that shape the research
+programs run by agents.</p>
+<h2 id="what-is-science">What is science?</h2>
+<p>Consider aliens (or <a
+href="https://gwern.net/doc/fiction/science-fiction/2000-chiang.pdf">metahumans</a>)
+with different brain structures. They are sophisticated aliens,
+interacting with the universe and running experiments to test their
+hypotheses against reality. Unfortunately, we can’t understand any of
+their reasoning since they use vastly different ontologies from our own.
+Would we call this science? Keep in mind, they can still send us a
+blueprint for a fusion reactor to power our homes; we just won’t
+understand how it works.</p>
+<p>This is happening today in mathematics. AI is generating <a
+href="https://spectrum.ieee.org/riemann-ai-proof">proofs that no human
+yet fully understands</a>, but our tools confirm the results are
+correct. Is this science?</p>
+<p>This highlights the fact that science is made up of many parts. In
+particular, science is discovering better models of systems, and humans
+understanding those models. Historically, these two purposes were
+intertwined. In order for humanity to identify new and better models,
+someone had to first understand the existing models, then follow the
+scientific method to hopefully discover better ones. Human understanding
+gated discovery. But once we meet aliens, or create an AI, the two steps
+are separated. For the rest of this post we will call these two steps
+<strong><em>discovery</em></strong> and
+<strong><em>understanding</em></strong><a href="#fn1"
+class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>.
+From the perspective of AI, the two are still intertwined:
+AI-understanding still gates discovery.</p>
+<p><img src="/blog/where-science-is-headed/fig-1.png" /></p>
+<p>Science has many definitions, but for this discussion we will define
+science as <em>discovery</em> and <em>understanding</em>, which breaks
+down further into human-<em>understanding</em> and
+AI-<em>understanding</em>. This seems to be the most relevant framing
+for our circumstance.</p>
+<h2 id="where-is-science-headed">Where is science headed?</h2>
+<p>A productive conversation about the future should start by clearly
+laying out the issue that prompted the conversation in the first place.
+Many conversations I have seen around AI-in-science don’t do this, and
+we need to encourage it. So, to start, what is the issue?</p>
+<p>Today, AI is solving math problems, writing our code, making our
+plots, and cleaning up our papers. There is concern that AI may soon
+also design the experiments, fully write up the papers, and choose the
+next most promising research question to work on. That is to say, it
+seems possible that within a few years, AI will be better at every step
+of the research process than a scientist.</p>
+<p>If we believe that AI will not be better than humans in every aspect
+of science, say for example in choosing a promising research question,
+then that is where human effort will be directed. If we believe that AI
+will be better than scientists in <em>every</em> aspect, as the
+capability trend lines seem to indicate, then it is unclear if humans
+will play a role in science at all. It will not be up to academia to
+decide what capabilities models will achieve; academia must adapt to
+whatever circumstance it finds itself in. We need to discuss what will
+happen in each world and prepare for that, but this post focuses on the
+second.</p>
+<p>If AI is able to fully automate science, then <em>discovery</em> and
+(human) <em>understanding</em> will fully decouple. The separation of
+these processes enables them to run at different speeds and be given
+different resources.</p>
+<h3 id="resource-allocation">Resource allocation</h3>
+<p>People will always be free to <em>understand</em>, just as people are
+always free to smash rocks together. But we care about whether there
+exists infrastructure to provide humans the ability to pursue
+<em>understanding</em> as a profession. If science splits in two, we
+should estimate how the existing resources will be divided between
+funding human understanding and funding the generation of applicable
+research results.</p>
+<p>We will look at R&amp;D funding in the US, alongside its publicly
+listed motivation. The motivation will give us an idea of where we
+expect the money to be re-allocated, if funders must choose between slow
+<em>discovery</em> with <em>understanding</em> and fast
+<em>discovery</em> without it. There is no clear way to model this, as
+we do not know whether institutions will want AI-generated results to be
+understood by humans, say for liability, or whether, for example,
+automated testing will be sufficient to deploy AI discoveries. We will
+look at which funding is motivated by applications and which is
+motivated by human understanding, and take this as an initial best
+guess.</p>
+<details class="collapsible"><summary>Table of funding sources and their stated motivations</summary>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Funder</th>
+<th>2023 ($B)</th>
+<th>Stated motivation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Business</td>
+<td>709</td>
+<td>Profit from new products and processes, mostly development (79%).
+Firms also fund research to get early access to new science and to
+absorb what others discover (<a
+href="https://doi.org/10.1016/0048-7333(90)90046-9">Rosenberg 1990</a>;
+<a href="https://doi.org/10.2307/2233763">Cohen and Levinthal 1989</a>;
+<a href="https://ncses.nsf.gov/pubs/nsf25353">NCSES 2023</a>).</td>
+</tr>
+<tr>
+<td>Federal: national defense</td>
+<td>90.1</td>
+<td>DoD: “provide the military forces needed to deter war and ensure our
+nation’s security” (<a
+href="https://performance.gov/agencies/dod">performance.gov</a>)</td>
+</tr>
+<tr>
+<td>Federal: health</td>
+<td>42.4</td>
+<td>NIH: knowledge of living systems applied “to enhance health,
+lengthen life, and reduce illness and disability” (<a
+href="https://nih.gov/about-nih/what-we-do/mission-goals">NIH</a>)</td>
+</tr>
+<tr>
+<td>Federal: general science and basic research</td>
+<td>12.2</td>
+<td>NSF Act: “to promote the progress of science,” and to advance
+national health, prosperity, welfare and defense (<a
+href="https://www.nsf.gov/about/history/archives.jsp">NSF Act
+1950</a>)</td>
+</tr>
+<tr>
+<td>Federal: space</td>
+<td>9.7</td>
+<td>NASA Act: space activities are needed for “the general welfare and
+security of the United States,” and their first listed objective is “the
+expansion of human knowledge” (<a
+href="https://uscode.house.gov/us/usc/t51/subtitleII-chapter201.html">51
+U.S.C. 20102</a>)</td>
+</tr>
+<tr>
+<td>Federal: energy</td>
+<td>5.7</td>
+<td>DOE: “accelerate discovery science, strengthen national security,
+and drive energy innovation” (<a
+href="https://www.energy.gov/mission">DOE</a>)</td>
+</tr>
+<tr>
+<td>Federal: commerce</td>
+<td>2.8</td>
+<td>NIST: “promote U.S. innovation and industrial competitiveness” (<a
+href="https://nist.gov/about-nist">NIST</a>)</td>
+</tr>
+<tr>
+<td>Federal: agriculture</td>
+<td>2.4</td>
+<td>USDA ARS: “delivers scientific solutions to national and global
+agricultural challenges” (<a
+href="https://ars.usda.gov/AboutUs/AboutUs.htm">ARS</a>)</td>
+</tr>
+<tr>
+<td>Federal: transportation</td>
+<td>1.5</td>
+<td>DOT: “the safest, most efficient and modern transportation system in
+the world” (<a
+href="https://www.transportation.gov/sites/dot.gov/files/docs/mission/administrations/office-policy/304866/dot-strategic-plan-fy2018-2022.pdf">DOT
+strategic plan</a>)</td>
+</tr>
+<tr>
+<td>Federal: veterans</td>
+<td>1.2</td>
+<td>VA: “improving the lives of Veterans and all Americans through
+health care discovery and innovation” (<a
+href="https://www.research.va.gov/about/default.cfm">VA
+Research</a>)</td>
+</tr>
+<tr>
+<td>Federal: other (environment, education, justice, international,
+income security)</td>
+<td>4.2</td>
+<td>Each agency’s own mission</td>
+</tr>
+<tr>
+<td>Universities’ own funds</td>
+<td>29</td>
+<td>Mostly research they choose themselves, such as startup money for
+new faculty. The rest pays overhead on outside grants, so it follows
+those grants’ reasons (<a
+href="https://ncses.nsf.gov/pubs/nsf25314">NCSES HERD</a>)</td>
+</tr>
+<tr>
+<td>Nonprofits</td>
+<td>21</td>
+<td>Donor missions, mostly medicine: 72% of nonprofit R&amp;D is
+biological, biomedical and health sciences (<a
+href="https://ncses.nsf.gov/pubs/nsf25355">NCSES FY2023</a>). Some
+foundations, such as Simons, fund science for its own sake; at most $12B
+of nonprofit money goes to basic research (<a
+href="https://ncses.nsf.gov/pubs/nsf25326">NCSES National Patterns,
+table 7</a>).</td>
+</tr>
+<tr>
+<td>State and local governments</td>
+<td>7</td>
+<td>Economic development: states fund university research to draw in
+federal money and firms (<a
+href="https://www.nber.org/chapters/c13046.pdf">NBER</a>); state
+agencies fund their own missions, led by health at $1.3B of $3.0B (<a
+href="https://ncses.nsf.gov/pubs/nsf25308">NCSES FY2023</a>)</td>
+</tr>
+</tbody>
+</table>
+<p>Data from <a href="https://ncses.nsf.gov/pubs/nsf25326"><em>National
+Patterns of R&amp;D Resources: 2022–23 Data Update</em></a> (NSF 25-326,
+tables 6 and 7) and <a
+href="https://ncses.nsf.gov/pubs/nsf25310"><em>Federal R&amp;D Funding,
+by Budget Function: FYs 2023–25</em></a> (NSF 25-310, table 1).</p>
+<p>We count money as motivated by understanding if its funder’s stated
+purpose could include understanding for its own sake, rather than only a
+mission such as health or defense. Across all R&amp;D, that is federal
+general science ($12.2B), NASA’s basic research (about $4.6B, from <a
+href="https://ncses.nsf.gov/pubs/nsf25310/assets/data-tables/tables/nsf25310-tab004.pdf">table
+4</a>, scaled to match the federal rows above), research that
+universities choose to fund themselves (about $20B of their $29B), and
+nonprofit basic research (at most $12B). The total is $49B of $938B, or
+5.2%. About $625B of U.S. R&amp;D is experimental development rather
+than research (<a href="https://ncses.nsf.gov/pubs/nsf26314">NCSES</a>).
+Leaving that out gives $49B of the $312B spent on basic and applied
+research, or 16%.</p>
+<p>For university math and statistics, we count NSF ($252M), NASA’s
+basic research (about $48M), nonprofits ($53M), and the part of
+universities’ own funds that pays for research they choose, rather than
+for costs left over from outside grants. HERD does not report that part
+for math, so we estimate it. Across all fields it is 69% of
+universities’ own funds, which for math would be $203M of $293M. HERD
+also does not split NASA’s $101M for math by type of research, so we
+assume the same basic research share as NASA overall, 47%. The total is
+$556M of $1,061M, or 52%.</p>
+</details>
+<p>The main takeaway is that most R&amp;D funding is motivated by the
+real-world applications it produces. By our measure, about 5.2% of U.S.
+R&amp;D funding in 2023 was motivated by human understanding, or 16% if
+we leave out experimental development and focus just on funding for
+research (the R and D of R&amp;D).</p>
+<p><img src="/blog/where-science-is-headed/fig-2.png" /></p>
+<p>Each of these funders will have to evaluate if their mission is
+better served by funding humans in the classic
+<em>understanding-discovery</em> loop, still accelerated by AI, or
+funding AI in its own <em>understanding-discovery</em> loop, where
+humans may still direct research, but they won’t understand it.</p>
+<p>I believe AI will surpass scientists in every aspect of doing
+science, and that most institutions will find ways to trust results
+without human <em>understanding</em>. This will play out at different
+speeds in different fields. Math can be formally verified by a computer,
+so it will be the fastest. Computer science can be tested by running
+code, so it would quickly follow. Parts of physics can be tested in
+simulation, but simulation can miss information in select cases, so some
+physical experiments would still be required. Physical tests take
+longer, but many are still automatable. But time is not the key issue
+here, it’s the dependence on human <em>understanding</em>. Medicine may
+be slow, but it’s a prime example of how we are willing to skip
+<em>understanding</em> in favor of sufficient testing. The FDA does not
+require anyone to know how a drug works, it just has to pass testing.
+Sure, if the mechanism is unknown, <a
+href="https://www.law.cornell.edu/cfr/text/21/201.57">the label has to
+say so</a>, but the drug can still be approved. If the rest of science
+follows this pattern, money will redirect to AI for the fields where a
+vast number of tests can be implemented, and eventually most science
+funding will go to research that no human needs to
+<em>understand</em>.</p>
+<p>We will get an early signal of how this might play out in
+mathematics, where <em>discovery</em> has already begun to outrun
+<em>understanding</em>. Math funding is more balanced, about half (52%)
+of U.S. university R&amp;D spending in math and statistics is motivated
+by <em>understanding</em> (HERD FY2023, tables <a
+href="https://ncses.nsf.gov/pubs/nsf25314/assets/data-tables/tables/nsf25314-tab003.pdf">3</a>,
+<a
+href="https://ncses.nsf.gov/pubs/nsf25314/assets/data-tables/tables/nsf25314-tab013.pdf">13</a>,
+and <a
+href="https://ncses.nsf.gov/pubs/nsf25314/assets/data-tables/tables/nsf25314-tab014.pdf">14</a>),
+so we should expect only half of the money to be redirected to AI. This
+will also be a test to see how reliable the claimed motivations behind
+funding sources are.</p>
+<p>Note that I do not believe humans will be out of a job, at least in
+the short term. Academia will likely still be the most efficient
+producer of research, even as humans stop understanding the results.
+Scientists will be the most experienced “research managers” of agents.
+They are some of the earliest adopters of agents for research, so they
+will be able to produce more than others using automated researchers. I
+could see businesses continuing to fund labs, but with the expectation
+that discoveries must be produced at a faster rate than what an average
+person could produce with AI. In this sense, scientists would act more
+like consultants. This heavily depends on whether academics have access
+to the most capable models, as the benefits of a more capable model
+would likely outweigh the guidance provided to a weaker model, and the
+best researchers may just be frontier labs.</p>
+<h2 id="what-do-we-want-science-to-look-like">What do we want science to
+look like?</h2>
+<p><em>A note: While we are focused here on science specifically, I
+believe the most pressing issue today is not science alone but the fact
+that science is one of the primary driving factors behind the capability
+improvements we see in models. We are creating an entity that will be
+more intelligent than us, and in doing so we are placing ourselves in
+grave danger. What happens to science is something we should be
+concerned about and talking about, but I am keeping in mind that it is
+an incidental concern to the more important goal of the preservation of
+humanity.</em></p>
+<p><strong>Me</strong>: I have a bias towards <em>understanding.</em> I
+am a researcher, I self-selected for a profession motivated primarily by
+a passion for <em>understanding</em>. In my ideal world, people are
+given the resources to pursue <em>understanding</em> for its own sake,
+not simply as a hobby in one’s free time. Unfortunately, I think this
+outcome requires that we first solve alignment and guide AI to bring
+about post-scarcity, or that we ban AI and revert to our old system in
+which <em>discovery</em> depended on scientists <em>understanding</em>.
+In a more realistic setting, as described in the previous section, I
+believe we should aim to maximize two things: <strong>trust in
+research</strong> and its applications, and ensuring that
+<strong>research can be steered</strong>, so that research directions
+can be chosen with respect to humanity’s needs. We also want to retain
+whatever <em>understanding</em> we can, as that is what enables human
+oversight of research. Without oversight, we may not notice if the
+research is wrong or serving the wrong goals.</p>
+<p><strong>Math</strong>: Terence Tao, one of the most famous living
+mathematicians, has <a
+href="https://teorth.github.io/tao-web/slides/age-of-ai-icm-2026.pdf">begun
+to emphasize</a> that math is about <em>understanding</em>, not just
+<em>discovering</em> if theorems are true or not, also quoting <a
+href="https://arxiv.org/abs/math/9404236">Thurston</a>. This stance goes
+back to at least Aristotle, who said in ~350 BCE that “Knowledge of the
+fact differs from knowledge of the reasoned fact” (<a
+href="https://classics.mit.edu/Aristotle/posterior.1.i.html">Aristotle,
+<em>Posterior Analytics</em>, trans. G. R. G. Mure, Book I, Part
+13</a>), and ranked knowledge “desirable on its own account and for the
+sake of knowing it” above knowledge sought for its results (<a
+href="https://classics.mit.edu/Aristotle/metaphysics.1.i.html">Aristotle,
+<em>Metaphysics</em>, trans. W. D. Ross, Book I, Part 2</a>). Today, in
+response to the automation of theorem generation, Tao has called on the
+field to <a
+href="https://teorth.github.io/tao-web/slides/age-of-ai-icm-2026.pdf">elevate
+exposition</a> and put less weight on being first to a proof. In a world
+where <em>discovery</em> is automated, it can no longer be the measure
+of human achievement; instead, we measure contributions to
+<em>understanding</em>, which typically take the form of exposition<a
+href="#fn2" class="footnote-ref" id="fnref2"
+role="doc-noteref"><sup>2</sup></a>: blog posts, textbooks, and
+classes.</p>
+<p><strong>The public</strong>: The general public may not care at all.
+To most people, science was already a black box built on trusting people
+they had never met. The transition from humans doing science to AI doing
+science will, to first order, only directly affect scientists
+themselves. We will eventually go from roughly <a
+href="https://www.unesco.org/reports/science/2021/en/statistics">0.1%</a>
+of the world’s population doing research to 0.0%. This situation echoes
+the experience of “computers”, a term originally defining a job title
+for people who calculated by hand. The machines replaced the workers and
+took the name, and few people noticed, other than the computers
+themselves. The public would likely not notice much change if scientists
+got replaced, except for the downstream effects of science speeding up.
+I can imagine the public would support science becoming an automated
+process that maximizes for real-world impact, as that is primarily what
+they care about.</p>
+<p><strong>Business</strong>: Businesses care about science insofar as
+it drives profit. Similar to the public, they optimize for real-world
+applications, with little regard for <em>understanding</em> for its own
+sake. Because of this, I suspect businesses would want science to
+utilize AI at every opportunity, replacing scientists with AI and
+discarding understanding.</p>
+<p><strong>Government</strong>: The government’s incentives are mostly
+aligned with the general public’s, with some additional concerns such as
+national security and education. One reason the government may be
+interested in funding <em>understanding</em> for its own sake is to
+improve how robust society is, maintaining some number of scientists in
+case something goes wrong. My guess is the government would primarily
+like to see improvements in medicine, energy, transport, agriculture,
+and commerce, which all benefit from accelerated <em>discoveries</em>,
+but the government will also want a society resilient to technological
+failures, which requires the existence of some scientists.</p>
+<p>I am curious to hear what other people believe science should look
+like in the future. Should we fight to keep humans in science? Should we
+allow human <em>understanding</em> to decouple from <em>discovery</em>?
+Perhaps you disagree that AI will surpass human scientists. Then your
+vision would look very different from my own. What do you want science
+to look like?</p>
+<h2 id="what-should-we-do">What should we do?</h2>
+<p>Answers here will obviously depend on what you want science to look
+like, so I will answer for my vision in a realistic future.</p>
+<p>I believe we should prepare now for most of science to be automated,
+as that is where most funding will move. In particular, I think we
+should improve:</p>
+<ul>
+<li><strong>Trust</strong>: We should improve our scientific
+infrastructure for evaluating research quality and impact. Peer review
+is infamously <a
+href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1420798/">flawed</a>, and
+will be increasingly problematic as the volume of research accelerates,
+which we already see <a
+href="https://www.lesswrong.com/posts/43yxfaejsrZi7cDff/ai-in-research-and-publishing-sep-2026">today</a>.
+Metascience has <a
+href="https://www.lesswrong.com/posts/otoPaykRRAkjfzpHN/reviewing-failure-modes-in-science-as-we-prepare-for-ai">already
+surveyed</a> these issues for us; it is simply now more pressing that we
+solve them. I propose implementing automated peer review and automated
+replication as a requirement for publication, although this has <a
+href="https://www.lesswrong.com/posts/WgroAK7N3jAfBBpct/autonomous-researchers-will-strain-peer-review-funding-and">many
+challenges</a>. We should also require publications to be
+human-readable, either through better AI training and/or readability
+tests before publication, so that humanity retains some oversight of
+science.</li>
+<li><strong>Steering</strong>: I believe one of the most important
+skills scientists should learn today is creating what are known as
+Theories of Change (ToC). A ToC is a map that back-traces from some
+desired outcome. For example, this might be “Reduce global hunger”, and
+then the ToC will show steps that feed into that goal, such as “Extra
+food is shipped to food-scarce areas”. More steps feed into those, like
+“Genetically modify food to spoil slower”, or “Expand the supply chain”.
+Eventually this tree bottoms out at small actionable steps, which will
+be the research that AI will work on. This task would be well suited for
+scientists because their understanding would allow them to build the
+deepest trees and enforce the most guidance. Every step left unspecified
+in the ToC would be a decision the AI makes for us, and even if AI could
+create and choose ToCs effectively, humanity’s goals are not something
+the AI should be given discretion over. Humanity’s goals should be
+humanity’s to set, otherwise science will serve the AI’s imperfect
+representation of humanity’s goals.</li>
+</ul>
+<h2 id="conclusion">Conclusion</h2>
+<p>Science is in a state of radical transformation, and we need to talk
+about where it is headed and what we want it to look like. We must
+address the fact that science is influenced by many sources, especially
+its funding, which itself is driven by separate motivations. In my
+estimation, most funding is driven by the applications of science, and
+therefore will readily flow to AI-driven science while leaving human
+<em>understanding</em> behind. Perhaps this is wrong. If it is right, it
+is my belief we should start rebuilding our scientific infrastructure
+for enabling trust at scale, keeping research readable so that humans
+can oversee it, and training our scientists to motivate and outline full
+research programs, from actionable research projects up to real-world
+impact.</p>
+<p>If you have thoughts or would like to talk, please reach out to <a
+href="mailto:jason@averroeslabs.org">jason@averroeslabs.org</a>. I am
+always happy to chat. I am also working on some of the solutions I
+proposed, so please reach out if you have interest in collaborating.</p>
+<h2 id="how-to-cite">How to cite</h2>
+<p>Jason Fantl. <em>Let’s talk about where science is headed and where
+we want it to go.</em> Averroes Labs, December 2026.
+https://averroeslabs.org/blog/where-science-is-headed/</p>
+<pre class="bibtex"><code>@misc{wherescienceisheaded,
+  title  = {Let&#39;s talk about where science is headed and where we want it to go},
+  author = {Fantl, Jason},
+  year   = {2026},
+  month  = dec,
+  publisher = {Averroes Labs},
+  url    = {https://averroeslabs.org/blog/where-science-is-headed/}
+}</code></pre>
+<section id="footnotes" class="footnotes footnotes-end-of-document"
+role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn1"><p>This is separate from Reichenbach’s split between <a
+href="https://plato.stanford.edu/entries/scientific-discovery/#DistBetwContDiscContJust">discovery
+and justification</a>. He considers how a model is found and how it is
+checked, we consider whether a model is found and whether any human
+understands it.<a href="#fnref1" class="footnote-back"
+role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>I believe AI will eventually surpass humans in
+exposition as well. It is unclear what would be left for mathematicians
+in such a world.<a href="#fnref2" class="footnote-back"
+role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+</body>
+</html>
