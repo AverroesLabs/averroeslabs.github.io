@@ -76,6 +76,18 @@
   .place { font-size: 0.85rem; font-style: italic; color: var(--soft); }
   header .right { display: flex; align-items: baseline; gap: 1.1rem; }
   a.nav { font-family: "LM Roman Caps", var(--serif); font-size: 0.9rem; letter-spacing: 0.1em; text-decoration: underline; text-decoration-color: var(--rubric); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  /* Tools menu in the header: a details element, so it opens without JavaScript */
+  .menu { position: relative; }
+  .menu > summary { list-style: none; cursor: pointer; font-family: "LM Roman Caps", var(--serif); font-size: 0.9rem; letter-spacing: 0.1em; text-decoration: underline; text-decoration-color: var(--rubric); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .menu > summary::-webkit-details-marker { display: none; }
+  .menu > summary::after { content: ""; display: inline-block; margin-left: 0.35em; vertical-align: 0.12em; border-left: 3.5px solid transparent; border-right: 3.5px solid transparent; border-top: 5px solid var(--ink); }
+  .menu[open] > summary::after { border-top: 0; border-bottom: 5px solid var(--ink); }
+  .menu > summary:focus-visible { outline: 1px solid var(--rubric); outline-offset: 3px; }
+  .menu.current > summary { text-decoration: none; }
+  .menu-list { position: absolute; z-index: 10; top: calc(100% + 0.45rem); left: -0.8rem; min-width: 9rem; padding: 0.35rem 0; background: var(--paper); border: 0.6px solid var(--ink); }
+  .menu-list a { display: block; padding: 0.25rem 0.8rem; font-family: "LM Roman Caps", var(--serif); font-size: 0.9rem; letter-spacing: 0.1em; text-decoration: none; }
+  .menu-list a:hover, .menu-list a:focus-visible { text-decoration: underline; text-decoration-color: var(--rubric); text-decoration-thickness: 1px; text-underline-offset: 3px; outline: none; }
+  .menu-list a[aria-current] { text-decoration: underline; text-decoration-color: var(--rubric); text-decoration-thickness: 1px; text-underline-offset: 3px; }
   .hatch {
     height: 9px;
     margin-top: 1rem;
@@ -252,10 +264,15 @@
     <header>
       <div class="inner">
         <a class="name home" href="/">Averroes Labs</a>
-        <span class="right"><a class="nav" href="/blog/" aria-current="page">Blog</a><a class="nav" href="/letters/">Letters</a><span class="place">Cambridge, Massachusetts</span></span>
+        <span class="right"><a class="nav" href="/blog/" aria-current="page">Blog</a><details class="menu"><summary>Tools</summary><div class="menu-list"><a href="/letters/">Letters</a></div></details><span class="place">Cambridge, Massachusetts</span></span>
       </div>
       <div class="hatch" aria-hidden="true"></div>
     </header>
+    <script>
+      /* close the Tools menu on a click elsewhere or on Escape */
+      document.addEventListener("click", function (e) { document.querySelectorAll("details.menu[open]").forEach(function (d) { if (!d.contains(e.target)) d.removeAttribute("open"); }); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") document.querySelectorAll("details.menu[open]").forEach(function (d) { d.removeAttribute("open"); d.querySelector("summary").focus(); }); });
+    </script>
     <main>
       <h1>Blog</h1>
       <ol class="posts">
