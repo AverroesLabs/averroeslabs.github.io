@@ -253,8 +253,8 @@ estimates that Anthropic’s models are improving <a
 href="https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/">about
 twice as fast as before</a> while <a
 href="https://www.anthropic.com/institute/recursive-self-improvement">Claude
-writes most of the company’s code</a>. Conversations are now filled with
-uncertainty.</p>
+writes most of the company’s code</a>. Now, conversations about the
+future of science are filled with uncertainty.</p>
 <p>We need to talk about AI and science. We should clarify what we
 expect to happen, what we want to happen, and how we can make that
 happen. I believe that AI is separating discovery from understanding.
@@ -264,8 +264,10 @@ go into automating discovery while human understanding diminishes. I
 want a world where we can trust the research being produced and humans
 can steer its direction. We should build scalable alternatives to peer
 review, require publications to be human-readable, and teach our
-scientists to formulate theories of change that shape the research
-programs run by agents.</p>
+scientists to formulate Theories of Change that let them direct the way
+in which automated research programs impact the world.</p>
+<p>Before we dive deeper into what the future of science looks like and
+what we should do about it, we will explore what science is.</p>
 <h2 id="what-is-science">What is science?</h2>
 <p>Consider aliens (or <a
 href="https://gwern.net/doc/fiction/science-fiction/2000-chiang.pdf">metahumans</a>)
@@ -280,25 +282,27 @@ understand how it works.</p>
 href="https://spectrum.ieee.org/riemann-ai-proof">proofs that no human
 yet fully understands</a>, but our tools confirm the results are
 correct. Is this science?</p>
-<p>This highlights the fact that science is made up of many parts. In
-particular, science is discovering better models of systems, and humans
-understanding those models. Historically, these two purposes were
-intertwined. In order for humanity to identify new and better models,
-someone had to first understand the existing models, then follow the
-scientific method to hopefully discover better ones. Human understanding
-gated discovery. But once we meet aliens, or create an AI, the two steps
-are separated. For the rest of this post we will call these two steps
+<p>This question highlights the fact that science is made up of many
+parts. In particular, science is discovering better models of systems,
+and humans understanding those models. Historically, these two purposes
+were intertwined. In order for humanity to identify new and better
+models, someone had to first understand the existing models and then
+build off them using the scientific method. Human understanding gated
+discovery. But once we meet aliens, or create an AI, which can
+understand where humans cannot, the two steps are separated. For the
+rest of this post we will call these two steps
 <strong><em>discovery</em></strong> and
 <strong><em>understanding</em></strong><a href="#fn1"
-class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>.
-From the perspective of AI, the two are still intertwined:
-AI-understanding still gates discovery.</p>
+class="footnote-ref" id="fnref1"
+role="doc-noteref"><sup>1</sup></a>.</p>
 <p><img src="/blog/where-science-is-headed/fig-1.png" /></p>
-<p>Science has many definitions, but for this discussion we will define
-science as <em>discovery</em> and <em>understanding</em>, which breaks
-down further into human-<em>understanding</em> and
-AI-<em>understanding</em>. This seems to be the most relevant framing
-for our circumstance.</p>
+<p>For completeness, note that there is a third loop created by
+empirical observation leading to discovery, where no understanding by
+any entity is required. An example of this would be noticing the sky is
+blue, but not knowing why. For our discussion, <em>discovery</em> and
+<em>understanding</em> are the most relevant components of science. Now
+that we have a frame for the discussion, we can begin with where we
+expect science to go.</p>
 <h2 id="where-is-science-headed">Where is science headed?</h2>
 <p>A productive conversation about the future should start by clearly
 laying out the issue that prompted the conversation in the first place.
@@ -307,42 +311,41 @@ we need to encourage it. So, to start, what is the issue?</p>
 <p>Today, AI is solving math problems, writing our code, making our
 plots, and cleaning up our papers. There is concern that AI may soon
 also design the experiments, fully write up the papers, and choose the
-next most promising research question to work on. That is to say, it
-seems possible that within a few years, AI will be better at every step
-of the research process than a scientist.</p>
-<p>If we believe that AI will not be better than humans in every aspect
-of science, say for example in choosing a promising research question,
-then that is where human effort will be directed. If we believe that AI
-will be better than scientists in <em>every</em> aspect, as the
-capability trend lines seem to indicate, then it is unclear if humans
-will play a role in science at all. It will not be up to academia to
-decide what capabilities models will achieve; academia must adapt to
-whatever circumstance it finds itself in. We need to discuss what will
-happen in each world and prepare for that, but this post focuses on the
-second.</p>
+next most promising research question. That is to say, it seems possible
+that within a few years, AI will be better at every step of the research
+process than a scientist.</p>
+<p>If we believe that AI will eventually be better than scientists in
+every aspect, as the capability trend lines seem to indicate, then it is
+unclear if humans will play a role in science at all. It will not be up
+to academia, the traditional arbitars of science, to decide what
+capabilities models will achieve; academia must adapt to whatever
+circumstance it finds itself in. We need to discuss what will happen in
+the world and prepare for that.</p>
 <p>If AI is able to fully automate science, then <em>discovery</em> and
 (human) <em>understanding</em> will fully decouple. The separation of
-these processes enables them to run at different speeds and be given
-different resources.</p>
+these processes will enable them to be given different resources and run
+at different speeds. In particular, science is driven by its funding,
+which we consider next with respect to how much will be dedicated to
+<em>understanding</em> versues <em>discovery</em>.</p>
 <h3 id="resource-allocation">Resource allocation</h3>
 <p>People will always be free to <em>understand</em>, just as people are
 always free to smash rocks together. But we care about whether there
 exists infrastructure to provide humans the ability to pursue
 <em>understanding</em> as a profession. If science splits in two, we
 should estimate how the existing resources will be divided between
-funding human understanding and funding the generation of applicable
-research results.</p>
+funding human <em>understanding</em> and funding applicable research
+results.</p>
 <p>We will look at R&amp;D funding in the US, alongside its publicly
 listed motivation. The motivation will give us an idea of where we
-expect the money to be re-allocated, if funders must choose between slow
+expect the money to be re-allocated. If funders must choose between slow
 <em>discovery</em> with <em>understanding</em> and fast
-<em>discovery</em> without it. There is no clear way to model this, as
-we do not know whether institutions will want AI-generated results to be
-understood by humans, say for liability, or whether, for example,
-automated testing will be sufficient to deploy AI discoveries. We will
-look at which funding is motivated by applications and which is
-motivated by human understanding, and take this as an initial best
-guess.</p>
+<em>discovery</em> without it, which do we expect them to choose? There
+is no clear way to model this, as we do not know whether institutions
+will want AI-generated results to be understood by humans, say for
+liability, or whether, for example, automated testing will be sufficient
+to deploy AI discoveries. We will look at what funding is motivated by
+applications and which is motivated by human understanding, and take
+this as an initial best guess.</p>
 <details class="collapsible"><summary>Table of funding sources and their stated motivations</summary>
 <table>
 <colgroup>
@@ -501,34 +504,31 @@ $556M of $1,061M, or 52%.</p>
 <p>The main takeaway is that most R&amp;D funding is motivated by the
 real-world applications it produces. By our measure, about 5.2% of U.S.
 R&amp;D funding in 2023 was motivated by human understanding, or 16% if
-we leave out experimental development and focus just on funding for
-research (the R and D of R&amp;D).</p>
+we focus just on funding for research and leave out experimental
+development (the R and D of R&amp;D).</p>
 <p><img src="/blog/where-science-is-headed/fig-2.png" /></p>
-<p>Each of these funders will have to evaluate if their mission is
-better served by funding humans in the classic
-<em>understanding-discovery</em> loop, still accelerated by AI, or
-funding AI in its own <em>understanding-discovery</em> loop, where
-humans may still direct research, but they won’t understand it.</p>
-<p>I believe AI will surpass scientists in every aspect of doing
-science, and that most institutions will find ways to trust results
-without human <em>understanding</em>. This will play out at different
-speeds in different fields. Math can be formally verified by a computer,
-so it will be the fastest. Computer science can be tested by running
-code, so it would quickly follow. Parts of physics can be tested in
-simulation, but simulation can miss information in select cases, so some
-physical experiments would still be required. Physical tests take
-longer, but many are still automatable. But time is not the key issue
-here, it’s the dependence on human <em>understanding</em>. Medicine may
-be slow, but it’s a prime example of how we are willing to skip
-<em>understanding</em> in favor of sufficient testing. The FDA does not
-require anyone to know how a drug works, it just has to pass testing.
-Sure, if the mechanism is unknown, <a
-href="https://www.law.cornell.edu/cfr/text/21/201.57">the label has to
-say so</a>, but the drug can still be approved. If the rest of science
-follows this pattern, money will redirect to AI for the fields where a
-vast number of tests can be implemented, and eventually most science
-funding will go to research that no human needs to
-<em>understand</em>.</p>
+<p>But, research applications also require trust, which is often built
+on human <em>understanding</em>. It is not clear how much
+application-focused funding would immediately be directed to AI without
+regard for human <em>understanding</em> because of this requirement for
+trust.</p>
+<p>I suspect most institutions will find ways to trust results in spite
+of human <em>understanding</em>. This will play out at different speeds
+in different fields. Math can be formally verified by a computer, so it
+has already solved this issue. Computer science can be tested by running
+code, so it will quickly follow. Parts of physics can be solved
+mathematically, and some parts tested in simulation, while other must be
+tested in physical experiments. Physical tests take longer, but time is
+not the key issue here, it’s the dependence on human
+<em>understanding</em>. Medicine may be slow, but it’s a prime example
+of how we are willing to skip <em>understanding</em> in favor of
+sufficient testing. The FDA does not require anyone to know how a drug
+works, it just has to pass testing. Sure, if the mechanism is unknown,
+<a href="https://www.law.cornell.edu/cfr/text/21/201.57">the label has
+to say so</a>, but the drug can still be approved. If the rest of
+science follows this pattern, money will redirect to AI wherever a vast
+number of tests can be implemented, and eventually most science funding
+will go to research that no human needs to <em>understand</em>.</p>
 <p>We will get an early signal of how this might play out in
 mathematics, where <em>discovery</em> has already begun to outrun
 <em>understanding</em>. Math funding is more balanced, about half (52%)
@@ -539,22 +539,22 @@ href="https://ncses.nsf.gov/pubs/nsf25314/assets/data-tables/tables/nsf25314-tab
 href="https://ncses.nsf.gov/pubs/nsf25314/assets/data-tables/tables/nsf25314-tab013.pdf">13</a>,
 and <a
 href="https://ncses.nsf.gov/pubs/nsf25314/assets/data-tables/tables/nsf25314-tab014.pdf">14</a>),
-so we should expect only half of the money to be redirected to AI. This
-will also be a test to see how reliable the claimed motivations behind
-funding sources are.</p>
+so we should expect only half of the money to be redirected to AI.</p>
 <p>Note that I do not believe humans will be out of a job, at least in
 the short term. Academia will likely still be the most efficient
 producer of research, even as humans stop understanding the results.
 Scientists will be the most experienced “research managers” of agents.
-They are some of the earliest adopters of agents for research, so they
-will be able to produce more than others using automated researchers. I
-could see businesses continuing to fund labs, but with the expectation
-that discoveries must be produced at a faster rate than what an average
-person could produce with AI. In this sense, scientists would act more
-like consultants. This heavily depends on whether academics have access
-to the most capable models, as the benefits of a more capable model
-would likely outweigh the guidance provided to a weaker model, and the
-best researchers may just be frontier labs.</p>
+They will be some of the earliest adopters of agents for research, so
+they will be able to produce more than others using automated
+researchers. I could see businesses continuing to fund labs, but with
+the expectation that discoveries must be produced at a faster rate than
+what an average person could produce with AI. In this sense, scientists
+would act more like consultants. This heavily depends on whether
+academics have access to the most capable models. The benefits from a
+more capable model would likely outweigh academics expertise in guiding
+models, and the best researchers may just be frontier labs.</p>
+<p>Now that we have a vague idea of how science funding will shift, we
+can create informed visions for the future of science.</p>
 <h2 id="what-do-we-want-science-to-look-like">What do we want science to
 look like?</h2>
 <p><em>A note: While we are focused here on science specifically, I
@@ -572,21 +572,23 @@ a passion for <em>understanding</em>. In my ideal world, people are
 given the resources to pursue <em>understanding</em> for its own sake,
 not simply as a hobby in one’s free time. Unfortunately, I think this
 outcome requires that we first solve alignment and guide AI to bring
-about post-scarcity, or that we ban AI and revert to our old system in
-which <em>discovery</em> depended on scientists <em>understanding</em>.
-In a more realistic setting, as described in the previous section, I
-believe we should aim to maximize two things: <strong>trust in
-research</strong> and its applications, and ensuring that
-<strong>research can be steered</strong>, so that research directions
-can be chosen with respect to humanity’s needs. We also want to retain
-whatever <em>understanding</em> we can, as that is what enables human
-oversight of research. Without oversight, we may not notice if the
-research is wrong or serving the wrong goals.</p>
+about a post-scarcity world, or that we ban AI and revert to our old
+system in which <em>discovery</em> depended on scientists
+<em>understanding</em>. Both of these seem unrealistic. In a more
+realistic setting, as described in the previous section, where funding
+de-prioritizes human <em>understanding</em>, I believe we should aim to
+maximize two things: <strong>trust in research</strong> and its
+applications, and ensuring that <strong>research can be
+steered</strong>, so that research directions can be chosen with respect
+to humanity’s needs. We also want to retain whatever
+<em>understanding</em> we can, as that is what enables human oversight
+of research. Without oversight, we may not notice if the research is
+wrong or serving the wrong goals.</p>
 <p><strong>Math</strong>: Terence Tao, one of the most famous living
 mathematicians, has <a
 href="https://teorth.github.io/tao-web/slides/age-of-ai-icm-2026.pdf">begun
 to emphasize</a> that math is about <em>understanding</em>, not just
-<em>discovering</em> if theorems are true or not, also quoting <a
+<em>discovering</em> if theorems are true or not, often quoting <a
 href="https://arxiv.org/abs/math/9404236">Thurston</a>. This stance goes
 back to at least Aristotle, who said in ~350 BCE that “Knowledge of the
 fact differs from knowledge of the reasoned fact” (<a
@@ -610,23 +612,23 @@ classes.</p>
 To most people, science was already a black box built on trusting people
 they had never met. The transition from humans doing science to AI doing
 science will, to first order, only directly affect scientists
-themselves. We will eventually go from roughly <a
+themselves. We will go from roughly <a
 href="https://www.unesco.org/reports/science/2021/en/statistics">0.1%</a>
 of the world’s population doing research to 0.0%. This situation echoes
 the experience of “computers”, a term originally defining a job title
 for people who calculated by hand. The machines replaced the workers and
 took the name, and few people noticed, other than the computers
-themselves. The public would likely not notice much change if scientists
-got replaced, except for the downstream effects of science speeding up.
-I can imagine the public would support science becoming an automated
-process that maximizes for real-world impact, as that is primarily what
-they care about.</p>
+themselves. The public would likely not experience much change if
+scientists got replaced, except for the downstream effects of science
+speeding up. I can imagine the public would support science becoming an
+automated process that maximizes for real-world impact, as that is
+primarily what they care about.</p>
 <p><strong>Business</strong>: Businesses care about science insofar as
 it drives profit. Similar to the public, they optimize for real-world
 applications, with little regard for <em>understanding</em> for its own
 sake. Because of this, I suspect businesses would want science to
 utilize AI at every opportunity, replacing scientists with AI and
-discarding understanding.</p>
+discarding <em>understanding</em>.</p>
 <p><strong>Government</strong>: The government’s incentives are mostly
 aligned with the general public’s, with some additional concerns such as
 national security and education. One reason the government may be
@@ -645,7 +647,8 @@ vision would look very different from my own. What do you want science
 to look like?</p>
 <h2 id="what-should-we-do">What should we do?</h2>
 <p>Answers here will obviously depend on what you want science to look
-like, so I will answer for my vision in a realistic future.</p>
+like, so I will answer for my vision under what I consider a realistic
+future.</p>
 <p>I believe we should prepare now for most of science to be automated,
 as that is where most funding will move. In particular, I think we
 should improve:</p>
@@ -659,30 +662,31 @@ which we already see <a
 href="https://www.lesswrong.com/posts/43yxfaejsrZi7cDff/ai-in-research-and-publishing-sep-2026">today</a>.
 Metascience has <a
 href="https://www.lesswrong.com/posts/otoPaykRRAkjfzpHN/reviewing-failure-modes-in-science-as-we-prepare-for-ai">already
-surveyed</a> these issues for us; it is simply now more pressing that we
-solve them. I propose implementing automated peer review and automated
-replication as a requirement for publication, although this has <a
+surveyed</a> many of these issues for us; it is simply now more pressing
+that we solve them. I propose implementing automated peer review and
+automated replication as a requirement for publication, although we will
+have to solve <a
 href="https://www.lesswrong.com/posts/WgroAK7N3jAfBBpct/autonomous-researchers-will-strain-peer-review-funding-and">many
-challenges</a>. We should also require publications to be
+challenges</a> to do so. We should also require publications to be
 human-readable, either through better AI training and/or readability
 tests before publication, so that humanity retains some oversight of
 science.</li>
 <li><strong>Steering</strong>: I believe one of the most important
-skills scientists should learn today is creating what are known as
+skills that scientists should learn today is creating what are known as
 Theories of Change (ToC). A ToC is a map that back-traces from some
 desired outcome. For example, this might be “Reduce global hunger”, and
 then the ToC will show steps that feed into that goal, such as “Extra
-food is shipped to food-scarce areas”. More steps feed into those, like
-“Genetically modify food to spoil slower”, or “Expand the supply chain”.
-Eventually this tree bottoms out at small actionable steps, which will
-be the research that AI will work on. This task would be well suited for
-scientists because their understanding would allow them to build the
-deepest trees and enforce the most guidance. Every step left unspecified
-in the ToC would be a decision the AI makes for us, and even if AI could
-create and choose ToCs effectively, humanity’s goals are not something
-the AI should be given discretion over. Humanity’s goals should be
-humanity’s to set, otherwise science will serve the AI’s imperfect
-representation of humanity’s goals.</li>
+food is shipped to food-scarce areas”, and steps feed into those, such
+as “Genetically modify food to spoil slower”, or “Expand the supply
+chain”. Eventually this tree bottoms out at small actionable steps,
+which would be the research that AI would work on. This task would be
+well suited for scientists because their understanding would allow them
+to build the deepest trees and enforce the most guidance. Every step
+left unspecified in the ToC would be a decision the AI makes for us, and
+even if AI could create and choose ToCs effectively, humanity’s goals
+are not something the AI should be given discretion over. Humanity’s
+goals should be humanity’s to set, otherwise science will serve the AI’s
+imperfect representation of humanity’s goals.</li>
 </ul>
 <h2 id="conclusion">Conclusion</h2>
 <p>Science is in a state of radical transformation, and we need to talk
