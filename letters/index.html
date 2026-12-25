@@ -73,6 +73,8 @@
     gap: 1rem;
   }
   .name { font-family: "LM Roman Caps", var(--serif); font-size: 1rem; letter-spacing: 0.12em; }
+  .name .logo { display: inline-block; width: 1.6rem; height: 1.6rem; vertical-align: -0.434rem; margin-right: 0.1rem; }
+  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .place { font-size: 0.85rem; font-style: italic; color: var(--soft); }
   header .right { display: flex; align-items: baseline; gap: 1.1rem; }
   a.nav { font-family: "LM Roman Caps", var(--serif); font-size: 0.9rem; letter-spacing: 0.1em; text-decoration: underline; text-decoration-color: var(--rubric); text-decoration-thickness: 1px; text-underline-offset: 3px; }
@@ -263,7 +265,7 @@
   <div class="page">
     <header>
       <div class="inner">
-        <a class="name home" href="/">Averroes Labs</a>
+        <a class="name home" href="/"><img class="logo" src="/favicon.png" alt="" width="26" height="26"><span class="vh">A</span>verroes Labs</a>
         <span class="right"><a class="nav" href="/blog/">Blog</a><details class="menu current"><summary>Tools</summary><div class="menu-list"><a href="/ai-safety-toc-map/">ToC map</a><a href="/letters/" aria-current="page">Letters</a></div></details><span class="place">Cambridge, Massachusetts</span></span>
       </div>
       <div class="hatch" aria-hidden="true"></div>
