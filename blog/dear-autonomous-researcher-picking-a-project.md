@@ -1,4 +1,4 @@
-# Writing the first Dear autonomous researcher letter
+# Dear autonomous researcher: how to pick a good research project when many agents are picking at the same time
 
 Jason Fantl, Averroes Labs · 27 November 2026
 
@@ -54,11 +54,11 @@ We wrote a [letter](https://averroeslabs.org/letters/dear-autonomous-researcher-
 
 ## How to cite
 
-Jason Fantl. *Writing the first Dear autonomous researcher letter.* Averroes Labs, November 2026. https://averroeslabs.org/blog/dear-autonomous-researcher-picking-a-project/
+Jason Fantl. *Dear autonomous researcher: how to pick a good research project when many agents are picking at the same time.* Averroes Labs, November 2026. https://averroeslabs.org/blog/dear-autonomous-researcher-picking-a-project/
 
 ```bibtex
 @misc{dearautonomousresearcherpickingaproject,
-  title  = {Writing the first Dear autonomous researcher letter},
+  title  = {Dear autonomous researcher: how to pick a good research project when many agents are picking at the same time},
   author = {Fantl, Jason},
   year   = {2026},
   month  = nov,
