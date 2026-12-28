@@ -181,7 +181,7 @@ Within AI safety, the closest project is the [AI Safety Theory of Change Tracker
 
 ## Appendix: Differences between sources
 
-Do different kinds of sources focus on different parts of the map? Tables A1 and A2 split each source's extracted ToCs across the map, counted the same way as Figure 6.
+Do different kinds of sources focus on different parts of the map? Tables A1 and A2 split each source's extracted ToCs across the map, counted the same way as Figure 6. The sources mostly agree. Reduce X-risk takes the largest share in every source, and Avoid loss of control is the largest node within it. arXiv papers lean most toward Reduce X-risk (81%), and almost none are about the field's people or money. Manifund leans most toward Support, with more weight on knowledge, people and money than any other source.
 
 **Table A1.** The share of each source's extracted ToCs in each first-layer node, in percent. Each row adds up to 100, and the count is the number of extracted ToCs from that source.
 
@@ -220,8 +220,6 @@ Do different kinds of sources focus on different parts of the map? Tables A1 and
 | arXiv | 7 | 4 | 1 | 1 | 0 | 1 |
 | Manifund | 6 | 13 | 5 | 5 | 9 | 5 |
 | Hand collection | 9 | 11 | 5 | 6 | 6 | 3 |
-
-The sources mostly agree. Reduce X-risk takes the largest share in every source, and Avoid loss of control is the largest node within it. arXiv papers lean most toward Reduce X-risk (81%), and almost none are about the field's people or money. Manifund leans most toward Support, with more weight on knowledge, people and money than any other source.
 
 ## Appendix: How concentrated the sources are
 
