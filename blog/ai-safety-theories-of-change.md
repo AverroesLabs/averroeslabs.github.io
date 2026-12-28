@@ -181,7 +181,9 @@ Within AI safety, the closest project is the [AI Safety Theory of Change Tracker
 
 ## Appendix: Differences between sources
 
-**Table A1.** How the extracted ToCs from each source divide among the map's four first-layer nodes, in percent, counted as in Figure 6: each extracted ToC counts once, split equally among the second-layer nodes it has steps in, so each row adds up to 100. The count is the number of extracted ToCs from that source in Figure 6, with sources as in Table 1.
+Do different kinds of sources focus on different parts of the map? Tables A1 and A2 split each source's extracted ToCs across the map, counted the same way as Figure 6.
+
+**Table A1.** The share of each source's extracted ToCs in each first-layer node, in percent. Each row adds up to 100, and the count is the number of extracted ToCs from that source.
 
 | Source | Count | Reduce X-risk | Support | Flourishing | Reduce S-risk |
 |:--|--:|--:|--:|--:|--:|
@@ -193,7 +195,7 @@ Within AI safety, the closest project is the [AI Safety Theory of Change Tracker
 | Manifund | 1,389 | 48 | 43 | 8 | 1 |
 | Hand collection | 1,493 | 52 | 40 | 7 | 1 |
 
-**Table A2.** The second-layer nodes beneath the two largest first-layer nodes, as shares of the same total as Table A1, so each source's second-layer nodes add up to its number for that first-layer node in Table A1.
+**Table A2.** The same shares, broken down into the second-layer nodes under Reduce X-risk and Support. Each group adds up to that source's number in Table A1.
 
 **Reduce X-risk**
 
@@ -219,15 +221,15 @@ Within AI safety, the closest project is the [AI Safety Theory of Change Tracker
 | Manifund | 6 | 13 | 5 | 5 | 9 | 5 |
 | Hand collection | 9 | 11 | 5 | 6 | 6 | 3 |
 
-Knowledge, People and Resources are second-layer nodes under Support. Knowledge means the field knows what to do and shares it, People that enough skilled people work on AI safety, and Resources that the work has the money, compute and access it needs. Papers are the most technical source, and almost none of them are about the field's people or money. Manifund puts more weight on the field's knowledge, people and money than any other source, though Avoid loss of control still takes its largest share.
+The sources mostly agree. Reduce X-risk takes the largest share in every source, and Avoid loss of control is the largest node within it. arXiv papers lean most toward Reduce X-risk (81%), and almost none are about the field's people or money. Manifund leans most toward Support, with more weight on knowledge, people and money than any other source.
 
 ## Appendix: How concentrated the sources are
+
+A few prolific authors or websites could set the shape of the map on their own. Figure A1 shows how concentrated the collected passages are. The extracted ToCs come from many people writing in a few places. Half of the passages come from 216 authors and the other half from about 8,400 more. The largest author is Zvi Mowshowitz, with 7.4% across his weekly AI posts. Websites are far more concentrated, because two forums host thousands of authors. No single author sets the shape of the map. The 20 most prolific authors wrote a fifth of all extracted ToCs in the map, but dropping them moves the share through Avoid loss of control by less than one point, and weighting each author equally raises it from 44% to 47%.
 
 ![Three curves of the cumulative share of passages supplied by the largest websites, authors and documents](https://averroeslabs.org/blog/ai-safety-theories-of-change/fig-concentration.png)
 
 **Figure A1.** How concentrated the 85,901 collected passages are. Each curve ranks one kind of contributor (websites, authors or documents) from largest to smallest and shows the share of all passages that the largest x% of them supply. The marker on each curve is the largest 10%. The dotted grey diagonal is what every curve would be if all contributors supplied the same number, so the further a curve bows above it, the more the largest contributors supply. Where a page names no author, its site counts as the author, and Zvi Mowshowitz's two names are counted as one.
-
-The extracted ToCs come from many people writing in a few places. Half of the passages come from 216 authors and the other half from about 8,400 more. The largest author is Zvi Mowshowitz, with 7.4% across his weekly AI posts. Websites are far more concentrated, because two forums host thousands of authors. No single author sets the shape of the map. The 20 most prolific authors wrote a fifth of all extracted ToCs in the map, but dropping them moves the share through Avoid loss of control by less than one point, and weighting each author equally raises it from 44% to 47%.
 
 ## How to cite
 
