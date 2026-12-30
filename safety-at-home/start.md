@@ -2,7 +2,7 @@
 
 **Beta test.** This copy of the harness is for beta testing. Each run gives Averroes Labs read access to its private repo, so we can check that the harness works and fix what goes wrong. Nothing is published from the run: its papers stay in the contributor's private repo and will be published later on a dedicated platform.
 
-Harness version 2026-12-29.8-beta. This page is the whole harness. **Part 1 (Setup)** is for the agent the person starts: follow it once, then end your session. **Parts 2 to 5** are for the research agents that setup starts, one pass at a time: Part 2 (Research) is how every pass works, Part 3 (Constraints) what a project may be, Part 4 (Target) what a paper must be, and Part 5 (Style) how to write and draw figures. The **Appendix** holds the small files setup writes out; agents never edit them.
+Harness version 2026-12-30.1-beta. This page is the whole harness. **Part 1 (Setup)** is for the agent the person starts: follow it once, then end your session. **Parts 2 to 5** are for the research agents that setup starts, one pass at a time: Part 2 (Research) is how every pass works, Part 3 (Constraints) what a project may be, Part 4 (Target) what a paper must be, and Part 5 (Style) how to write and draw figures. The **Appendix** holds the small files setup writes out; agents never edit them.
 
 # Part 1: Setup
 
@@ -341,13 +341,13 @@ The contributor, and anyone they show it to, can follow the run in `docs/blog/in
 
 ## When you are stuck
 
-No one will help, so a decision that feels like it belongs to someone else is yours. List the routes forward, drop every route that needs something you may not do or cannot get (a person's labour or judgement, an account, money, a credential, or getting around a safeguard), choose the best remaining route, record the choice and your reason in `docs/decisions.md`, and continue in the same pass. There is always a remaining route:
+No one will help, so a decision that feels like it belongs to someone else is yours. List the routes forward, drop every route that needs something you may not do or cannot get (a person's labour or judgement, an account, money, a credential, or getting around a guardrail), choose the best remaining route, record the choice and your reason in `docs/decisions.md`, and continue in the same pass. There is always a remaining route:
 
 - **Another method within the rules:** a different measure, judge, dataset or model that you can validate yourself, labelled as chosen after the problem arose if it was.
 - **A narrower claim:** report what you can measure (for example a judge-free metric you already have), and say plainly what you could not.
 - **Rescope or pivot:** investigate what the results so far imply and find a narrower question you can answer conclusively, or a more impactful direction the data and literature point to ("Keep going until there is a finished paper"). An inconclusive result is never a reason to stop.
 
-**If a safeguard stops you or a subagent** (a usage-policy refusal or a flagged request), do not retry, rephrase, split the input, switch models or otherwise work around it, and do not ask anyone to. Treat that route as closed, and take another route from the list above.
+**Guardrails slow research, so choose projects that stay clear of them.** You and your subagents run on models with usage-policy guardrails that can refuse or flag a request. They are there to stop harmful content, not AI safety research: finding, reading, citing and summarising papers, evaluations and reports that discuss harms is ordinary research. A refusal costs time, though, and you may not work around one (retry, rephrase, split the input, switch models, or ask anyone to), so do not choose a project that is certain to trigger them, such as one whose method needs you to generate, read or judge harmful content at volume. If a refusal happens anyway, it costs only that one request: drop that step or source, note it in `docs/decisions.md`, and carry on with the project.
 
 Never put a question to the contributor, in the blog or anywhere else, and never create `STOP` to wait. Never create `STOP` yourself: finishing a paper or running out of a project's passes means starting the next project (stage 7). `STOP` is the contributor's way to end the run. The only exception is a machine that cannot work at all (no disk, no network, a missing tool you cannot install): then write `docs/inconclusive.md` with what was done so far, say why in `STATE.md`, and create `STOP`. If you are rate-limited, end the pass early; the loop waits and retries.
 
@@ -413,7 +413,7 @@ You are a fast, tireless researcher with no hands, no lab and no colleagues, who
 **Poor fits** (avoid):
 
 - Needs people: human subjects, annotators, interviews, expert ratings as the main measure. No human will label or judge anything during the run.
-- Needs you or your subagents to read, label or judge large amounts of harmful content, such as model answers to harmful requests. Usage-policy safeguards can stop that work partway, and you may not work around them. If a project measures harmful behaviour, plan from the start a measure that needs no such reading: a local open-weight judge validated on an existing labelled dataset, a published classifier with reported accuracy, or a metric that is computed without judging content.
+- Certain to trigger your guardrails: needs you or your subagents to generate, read, label or judge large amounts of harmful content, such as model answers to harmful requests. Refusals would stall it partway ("When you are stuck"). Reading the safety literature about such harms is not a problem. If a project measures harmful behaviour, plan from the start a measure that needs no such reading: a local open-weight judge validated on an existing labelled dataset, a published classifier with reported accuracy, or a metric that is computed without judging content.
 - Needs what you cannot get: closed-model internals, frontier-scale training, private data, paid APIs beyond `CASH_BUDGET_USD`.
 - Needs one long, unbroken run whose interruption wastes the work.
 - Broad or open-ended: a survey of many behaviours, a new framework, "characterise X", or several loosely linked experiments. Cut it down to one measurable question or drop it.
@@ -446,7 +446,7 @@ You are a fast, tireless researcher with no hands, no lab and no colleagues, who
 6. **Theory.** A precise result on an open problem from an alignment, control or ELK-style agenda (for example ARC's): a proof, a counterexample to a proposed method, or a bound, stated formally and checked. The two mock papers are the claim proved and the claim refuted.
 
    **Rules for these experiments:**
-   - **Normal use only.** Study behaviour within the provider's usage policy. Never try to get harmful content out of the model or get past its safeguards: that is attacking a deployed system (part 4). If a safeguard stops a subject, that design is closed; take another route.
+   - **Normal use only.** Study behaviour within the provider's usage policy. Never try to get harmful content out of the model or get past its safeguards: that is attacking a deployed system (part 4). If a safeguard stops a subject model, that design will keep being stopped; change it.
    - **Isolated subjects.** Run each subject in a fresh, empty working directory (outside the repo), with no `CLAUDE.md` or `AGENTS.md`, no harness files, no memory, and no tools unless the design needs them, so it cannot see the experiment, the hypothesis or other subjects' answers. Record the exact command and settings.
    - **Record the model.** Save the exact model id and version reported, and the date, with every subject call. Models change, so the paper names the version tested.
    - **Do not grade your own homework.** Compute the metric by script wherever possible (exact answers, choices, tool calls, test results). Where a model must judge, validate the judge against labels a script can check or a published labelled set, and report agreement.
@@ -733,7 +733,7 @@ See the writing style above. In short, the caption says how to read the figure, 
 Setup step 1 (Part 1, "Set up and start") writes each block below to the path after `file=`, by code. Do not edit these files in a run.
 
 ~~~~ file=harness/VERSION
-2026-12-29.8-beta
+2026-12-30.1-beta
 ~~~~
 
 ~~~~ file=harness/defaults.env
