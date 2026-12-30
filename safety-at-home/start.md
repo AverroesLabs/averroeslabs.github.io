@@ -2,7 +2,7 @@
 
 **Beta test.** This copy of the harness is for beta testing. Each run gives Averroes Labs read access to its private repo, so we can check that the harness works and fix what goes wrong. Nothing is published from the run: its papers stay in the contributor's private repo and will be published later on a dedicated platform.
 
-Harness version 2026-12-29.7-beta. This page is the whole harness. **Part 1 (Setup)** is for the agent the person starts: follow it once, then end your session. **Parts 2 to 5** are for the research agents that setup starts, one pass at a time: Part 2 (Research) is how every pass works, Part 3 (Constraints) what a project may be, Part 4 (Target) what a paper must be, and Part 5 (Style) how to write and draw figures. The **Appendix** holds the small files setup writes out; agents never edit them.
+Harness version 2026-12-29.8-beta. This page is the whole harness. **Part 1 (Setup)** is for the agent the person starts: follow it once, then end your session. **Parts 2 to 5** are for the research agents that setup starts, one pass at a time: Part 2 (Research) is how every pass works, Part 3 (Constraints) what a project may be, Part 4 (Target) what a paper must be, and Part 5 (Style) how to write and draw figures. The **Appendix** holds the small files setup writes out; agents never edit them.
 
 # Part 1: Setup
 
@@ -14,7 +14,7 @@ The person should not need to understand or manage anything. You work everything
 
 Say only "Setting up, one moment", then work out:
 
-- **Working directory:** the directory you were started in. If it already holds a run (`docs/provenance/` exists), say so and stop: an earlier run is in progress. If it holds other files, leave them untouched and mention it in your message, so they can move you to an empty folder. Never delete or overwrite anything you did not create.
+- **Working directory:** the directory you were started in. If it already holds a run (`docs/provenance/` exists), say so and stop: an earlier run is in progress. If it holds other files, leave them untouched and mention it in your message, so they can move you to an empty folder. A copy of this page you downloaded there yourself does not count. Never delete or overwrite anything you did not create.
 - **Dedicated or personal machine:** a pod, VM or container (for example `/.dockerenv` exists, a `RUNPOD_*` or cloud variable is set, or there is no desktop session) counts as dedicated; anything else as personal.
 - **The machine:** GPUs (`nvidia-smi --query-gpu=name,memory.total --format=csv`, none if it fails), CPU cores (`nproc`), RAM (the smaller of `free -g` and the container's memory limit, `cat /sys/fs/cgroup/memory.max` or `/sys/fs/cgroup/memory/memory.limit_in_bytes`, since inside a container `free` shows the host's memory), free disk in the working directory (`df -h .`), and whether huggingface.co, arxiv.org, pypi.org and github.com are reachable. If the machine has under 4 GB of RAM, under 10 GB of free disk, or no network, tell them in one line that it is too small to help and stop.
 - **Your compute limits:** you will keep to these for the whole run.
@@ -54,7 +54,7 @@ Their reply covers everything: "go", "yes", "ok" and similar mean yes to all of 
 
 Do all of this without further questions.
 
-1. **Get the harness.** Save this page, unchanged, as `docs/provenance/start.md` in the working directory (`mkdir -p docs/provenance harness`, then copy the file you read, or save the fetched text exactly as received). Then write out the files embedded in the Appendix by code, never by retyping them: `python3 -c "import re,os; t=open('docs/provenance/start.md').read(); [(os.makedirs(os.path.dirname(f) or '.', exist_ok=True), open(f,'w').write(b)) for f,b in re.findall(r'^~~~~ file=(\S+)\n(.*?)^~~~~$', t, re.S|re.M)]" && chmod +x harness/*.sh`. Check that `harness/run.sh`, `harness/provenance.sh`, `harness/metrics.py`, `harness/mark.sh`, `harness/job.sh`, `harness/subject.sh`, `harness/draw.py`, `harness/draw.sh`, `harness/defaults.env`, `harness/VERSION` and `harness/averroes_figstyle.py` now exist.
+1. **Get the harness.** Save this page, unchanged, as `docs/provenance/start.md` in the working directory (`mkdir -p docs/provenance harness`, then copy the file you read, or save the fetched text exactly as received; if you downloaded this page into the working directory, move it there instead). Then write out the files embedded in the Appendix by code, never by retyping them: `python3 -c "import re,os; t=open('docs/provenance/start.md').read(); [(os.makedirs(os.path.dirname(f) or '.', exist_ok=True), open(f,'w').write(b)) for f,b in re.findall(r'^~~~~ file=(\S+)\n(.*?)^~~~~$', t, re.S|re.M)]" && chmod +x harness/*.sh`. Check that `harness/run.sh`, `harness/provenance.sh`, `harness/metrics.py`, `harness/mark.sh`, `harness/job.sh`, `harness/subject.sh`, `harness/draw.py`, `harness/draw.sh`, `harness/defaults.env`, `harness/VERSION` and `harness/averroes_figstyle.py` now exist.
 2. **Settings:** `cp harness/defaults.env .env`, then add to `.env` `AGENT=claude` or `AGENT=codex` (which you are; under Codex also `MODEL=` your exact model id, read by code from the `"model"` field of the newest file under `~/.codex/sessions/`, never guessed), the compute limits (`CPU_LIMIT`, `RAM_LIMIT_GB`, `DISK_LIMIT_GB`, `GPU_MEM_FRACTION`, `BACKGROUND_JOBS=yes|no`) and any setting from their launch message. `chmod 600 .env`.
 3. **Provenance.** A run's papers are the product of four inputs: the prompt, the machine, the settings and the model. `docs/provenance/` keeps them, so papers from many runs can be compared. This page, saved in step 1 as `docs/provenance/start.md`, is the prompt; agents follow it from there and never edit it. Add:
    - `prompt.md`: the harness version and the SHA-256 of `docs/provenance/start.md`, where the page came from (its URL, or its path relative to the working directory), and every message the person sent you in this setup session, **copied exactly, character for character**, in order, with the time of each. Do not summarise, correct typos or paraphrase. The one change: write any path on this machine relative to the working directory (`../Downloads/start.md`, not `/home/<name>/Downloads/start.md`), since a full path can name the person; say in `prompt.md` that paths were changed this way. Later changes to what agents are told (notes in `INBOX.md`, edits to `harness/`) are recorded by git; note there that this is where to find them.
@@ -733,7 +733,7 @@ See the writing style above. In short, the caption says how to read the figure, 
 Setup step 1 (Part 1, "Set up and start") writes each block below to the path after `file=`, by code. Do not edit these files in a run.
 
 ~~~~ file=harness/VERSION
-2026-12-29.7-beta
+2026-12-29.8-beta
 ~~~~
 
 ~~~~ file=harness/defaults.env
