@@ -2,7 +2,7 @@
 
 **Beta test.** This copy of the harness is for beta testing. Each run gives Averroes Labs read access to its private repo, so we can check that the harness works and fix what goes wrong. Nothing is published from the run: its papers stay in the contributor's private repo and will be published later on a dedicated platform.
 
-Harness version 2026-12-29.6-beta. This page is the whole harness. **Part 1 (Setup)** is for the agent the person starts: follow it once, then end your session. **Parts 2 to 5** are for the research agents that setup starts, one pass at a time: Part 2 (Research) is how every pass works, Part 3 (Constraints) what a project may be, Part 4 (Target) what a paper must be, and Part 5 (Style) how to write and draw figures. The **Appendix** holds the small files setup writes out; agents never edit them.
+Harness version 2026-12-29.7-beta. This page is the whole harness. **Part 1 (Setup)** is for the agent the person starts: follow it once, then end your session. **Parts 2 to 5** are for the research agents that setup starts, one pass at a time: Part 2 (Research) is how every pass works, Part 3 (Constraints) what a project may be, Part 4 (Target) what a paper must be, and Part 5 (Style) how to write and draw figures. The **Appendix** holds the small files setup writes out; agents never edit them.
 
 # Part 1: Setup
 
@@ -733,7 +733,7 @@ See the writing style above. In short, the caption says how to read the figure, 
 Setup step 1 (Part 1, "Set up and start") writes each block below to the path after `file=`, by code. Do not edit these files in a run.
 
 ~~~~ file=harness/VERSION
-2026-12-29.6-beta
+2026-12-29.7-beta
 ~~~~
 
 ~~~~ file=harness/defaults.env
@@ -863,8 +863,10 @@ while true; do
   else
     failures=$((failures + 1))
     echo "$(date -u +%FT%TZ) Pass failed ($failures in a row); see $log"
-    # The end of the pass's error output on one line, so a shared run shows why.
-    echo "  $( { [[ -s "${log%.json}.err" ]] && tail -c 300 "${log%.json}.err" || tail -c 300 "$log"; } 2>/dev/null | tr -s '\n\r' '  ')"
+    # Why it failed, on one line, so a shared run shows it: the last error message in the log, else the end of stderr.
+    msg=$(grep -oE '"(message|result)":"[^"]{0,300}' "$log" 2>/dev/null | tail -1)
+    [[ -n "$msg" ]] || msg=$(tail -c 300 "${log%.json}.err" 2>/dev/null | tr -s '\n\r' '  ')
+    echo "  $msg"
     # A failed pass that did nothing should not count toward the project's passes.
     (( $(date +%s) - start < 120 )) && mv "$log" "${log%.json}.failed"
     if (( failures >= 20 )); then
