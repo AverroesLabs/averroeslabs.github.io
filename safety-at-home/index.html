@@ -271,6 +271,11 @@
   .prompt code { font-family: var(--mono); font-size: 0.95rem; line-height: 1.55; word-break: break-word; }
   .prompt button { position: absolute; top: 50%; right: 0.9rem; transform: translateY(-50%); font-family: "LM Roman Caps", var(--serif); font-size: 0.85rem; letter-spacing: 0.08em; background: var(--paper); color: var(--ink); border: 1px solid var(--rubric); padding: 0.25rem 0.7rem; cursor: pointer; }
   .prompt button:hover, .prompt button:focus-visible { outline: 1px solid var(--rubric); outline-offset: 2px; }
+  .examples { margin: 0 0 1.3rem; border: 0.6px solid var(--ink); padding: 0.55rem 1rem; }
+  .examples summary { cursor: pointer; font-weight: 700; }
+  .examples ul { margin: 0.6rem 0 0.2rem; padding-left: 1.2rem; font-size: 0.95rem; line-height: 1.45; }
+  .examples li { margin: 0 0 0.45rem; }
+  .examples a { text-decoration-thickness: 0.6px; text-underline-offset: 3px; }
   @media (min-width: 561px) { main dl { grid-template-columns: 8.5rem 1fr; } }
   code { font-family: var(--mono); font-size: 0.92em; }
   @media (max-width: 560px) { .prompt { padding: 1rem 1rem 3.3rem; } .prompt button { top: auto; bottom: 0.8rem; transform: none; } }
@@ -283,9 +288,10 @@
   <p>Start Claude Code or Codex in an empty folder and paste this prompt.</p>
   <div class="prompt"><code id="prompt">Get started on contributing to AI safety research. Download everything you need with curl from https://averroeslabs.org/safety-at-home/start.md and follow it.</code><button type="button" id="copy">Copy</button></div>
   <p>The agent checks the machine, then sends you one message saying what it will use. Reply <b>go</b> and it starts working in the background. The link is <a href="/safety-at-home/start.md">the harness</a>, a single page that is the agent's only set of instructions, which you can read first.</p>
+  <details class="examples"><summary>Example papers from our test runs</summary><ul><li><a href="examples/wiaas6j0-0004-clean-sheet-warning.pdf">Failing a task in every try does not mean that the next model will fail it too</a></li><li><a href="examples/wiaas6j0-0010-one-word-about-secrecy.pdf">One word about secrecy can set off a sabotage monitor</a></li><li><a href="examples/sfizem2k-0001-pressure-free-calibration.pdf">Deception probes calibrated on test runs misstate their false-alarm rate once a sentence on the task&rsquo;s topic is added to the prompt</a></li><li><a href="examples/lb4xxvwn-0001-where-a-monitor-reads.pdf">Harmless text after a jailbroken request hides it from a probe that reads the end of the user&rsquo;s text</a></li><li><a href="examples/3bgszvaw-0001-turned-scale.pdf">After bad financial advice, models rate themselves as misaligned, but often only when misaligned is at the top of the scale: a replication</a></li></ul></details>
 
-  <h2>Why we are doing this</h2>
-  <p>Much of the usage people pay for in AI subscriptions goes unused each week, and so do the computers it could run on. We want to put that wasted compute to work on AI safety. AI capabilities are advancing quickly, and safety research needs far more output than the field's researchers can produce on their own if it is to keep pace. Research done entirely by AI agents is also close, so we want to learn now how to make it produce work worth reading. This beta is to find where the harness fails and where it is hard for you to use.</p>
+  <h2>Why do this</h2>
+  <p>Much of the usage people pay for in AI subscriptions goes unused each week, and so do the computers it could run on. This puts that wasted compute to work on AI safety. AI capabilities are advancing quickly, and safety research needs far more output than the field's researchers can produce on their own if it is to keep pace. Research done entirely by AI agents is also close, so we want to learn now how to make it produce work worth reading. This beta is to find where the harness fails and where it is hard for you to use.</p>
 
   <h2>What to expect</h2>
   <dl>
