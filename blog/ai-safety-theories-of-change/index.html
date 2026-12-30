@@ -172,6 +172,7 @@
     }
   </style>
   <style>
+  html{scrollbar-gutter:stable}  /* room for a scrollbar on every page, so the site header never shifts */
   :root{--fg:#1d1d1f;--muted:#5a5a60;--rule:#e2e2e6;--link:#0b5cad;--bg:#fff;--code:#f4f4f6}
   html{background:var(--bg)}
   body{color:var(--fg);background:var(--bg);font:18px/1.6 Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;max-width:46rem;margin:0 auto;padding:2.5rem 1rem 5rem}
@@ -202,7 +203,7 @@
   details.collapsible[open]>summary{margin-bottom:.6rem}
 
   </style>
-  <meta name="description" content="Almost everyone in AI safety has a theory of change (ToC), a flowchart mapping how their work will reduce catastrophic risk from AI. We collected 56,768 documents (web pages, blog posts and papers) from the AI safety community, extracted 85,901 passages describing ToCs from them, then merged these i">
+  <meta name="description" content="Almost everyone in AI safety has a theory of change (ToC), a flowchart mapping how their work will reduce catastrophic risk from AI, or in some way make AI go well. The collection of these ToCs can be merged into a single map of how to make AI go well, which we hope can help researchers (human or ag">
   <meta name="citation_title" content="The Collective Theory of Change of AI Safety">
   <meta name="citation_author" content="Fantl, Jason">
   <meta name="citation_publication_date" content="2026/12/23">
@@ -296,18 +297,23 @@ concentrated the sources are</a></li>
 </nav>
 <p><strong>Summary.</strong> Almost everyone in AI safety has a theory
 of change (ToC), a flowchart mapping how their work will reduce
-catastrophic risk from AI. We collected 56,768 documents (web pages,
-blog posts and papers) from the AI safety community, extracted 85,901
-passages describing ToCs from them, then merged these into one giant map
-of about 230,000 nodes. We did this by merging similar steps and filling
-in missing ones. Our map has many limitations, so view it as a very
-rough snapshot of the AI safety community and its thoughts on making AI
-go well. We find that the largest share of extracted ToCs (44%) runs
-through avoiding loss of control, mostly through Alignment and
-Control.</p>
-<p>Explore the data at our <a
+catastrophic risk from AI, or in some way make AI go well. The
+collection of these ToCs can be merged into a single map of how to make
+AI go well, which we hope can help researchers (human or agent) navigate
+what to work on. We collected 56,768 documents (web pages, blog posts
+and papers) from the AI safety community, extracted 85,901 passages
+describing ToCs from them, and then merged these into one giant map of
+about 230,000 nodes. We did this by merging similar steps and filling in
+missing ones, each marked as such so you can track where each step comes
+from and how many sources contribute to each step. Our map has many
+limitations, so view it as a very rough snapshot of the AI safety
+community and its thoughts on making AI go well.</p>
+<p>Explore our <a
 href="https://averroeslabs.org/ai-safety-toc-map/">interactive site</a>
-or our <a
+where you can click through the 230k nodes, see what they connect to,
+and get links to their sources. We also have prompts you can use with
+your agent to create your own ToCs or explore the ToCs of AI safety. All
+the code and data needed to recreate our results is available at our <a
 href="https://github.com/AverroesLabs/ai-safety-toc-map">repository</a>.</p>
 <p><img src="/blog/ai-safety-theories-of-change/fig-map.png"
 alt="The whole map, with “AI goes well” at the center and branches growing outwards to concrete work" /></p>
@@ -326,8 +332,9 @@ that end, the AI safety community is working towards one goal: making AI
 go well. How exactly we do this is unclear, and as such, there are a
 number of proposals being discussed. We hope that by collecting all
 these proposals in one place we can synthesize a high-level view of what
-the community is thinking and provide data that individuals can use to
-enrich their ToCs.</p>
+the community is thinking, inform researchers (human or agent) on how
+their work could help, and help researchers choose their next
+project.</p>
 <p>We collected proposals that give a map of the steps leading to AI
 going well. These maps are typically called <strong>theories of
 change</strong> (ToCs), and that is what we will call them for the rest
@@ -508,9 +515,9 @@ with identical text. This fails for several reasons: slight variations
 in phrasing won’t merge, extracted ToCs often skip steps, and they often
 do not state their final goal.</p>
 <p>As an initial attempt to process the data, we let an LLM decide which
-steps to merge. This produced many small unconnected pieces and one
-large piece with thousands of steps directly under “Reduce X-risk”. This
-was because authors failed to list AI going well as the final step,
+steps to merge. This produced many small unconnected pieces and created
+one large piece with thousands of steps directly under “Reduce X-risk”.
+This was because authors failed to list AI going well as the final step,
 leaving their ToCs disconnected, and they skipped steps, causing most
 steps to sit directly under “Reduce X-risk”. To reduce the issue of
 missing steps, we let the LLM replace the link between a step and its
@@ -523,7 +530,7 @@ caused the structure of the map to depend on the order in which
 extracted ToCs were added, causing the resulting map to be highly
 stochastic. We fixed this by scoring every step by how confident an LLM
 was in placing it under an existing node in the map, then adding the
-steps from strongest to weakest. While this reduced the stochasticity,
+steps from strongest to weakest. While this reduced the stochasticity
 and also improved the placing step (a step that was previously
 low-confidence might be high-confidence once enough nodes are added to
 the map), there were sometimes still up to a hundred nodes under a
@@ -534,7 +541,7 @@ relevant for later analysis. This made the map more manageable. The
 final issue we noticed was that the top few layers of the map were
 arbitrary and still fairly stochastic.</p>
 <p>We found that LLMs struggled to write the general upper layers of the
-map on their own, which matches others’ finding that LLMs place the
+map on their own, which matches others’ findings that LLMs place the
 general, inner nodes of a taxonomy much less accurately than its leaves
 (<a href="https://arxiv.org/abs/2505.19838">Wullschleger et al.,
 2025</a>). We therefore followed prior work that anchors LLM-extracted
@@ -597,46 +604,38 @@ no fitting place.</p>
 <table>
 <thead>
 <tr>
-<th style="text-align: left;"></th>
-<th style="text-align: right;"></th>
-<th style="text-align: right;">Nodes</th>
+<th style="text-align: left;"><strong>Step</strong></th>
+<th style="text-align: right;"><strong>Nodes</strong></th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td style="text-align: left;">Steps the LLM extracted</td>
-<td style="text-align: right;"></td>
 <td style="text-align: right;">387,672</td>
 </tr>
 <tr>
 <td style="text-align: left;">Hand-written nodes</td>
-<td style="text-align: right;">+</td>
-<td style="text-align: right;">281</td>
+<td style="text-align: right;">+281</td>
 </tr>
 <tr>
 <td style="text-align: left;">Steps merged into hand-written nodes</td>
-<td style="text-align: right;">−</td>
-<td style="text-align: right;">92,199</td>
+<td style="text-align: right;">−92,199</td>
 </tr>
 <tr>
 <td style="text-align: left;">Steps merged into other authors’
 steps</td>
-<td style="text-align: right;">−</td>
-<td style="text-align: right;">42,797</td>
+<td style="text-align: right;">−42,797</td>
 </tr>
 <tr>
 <td style="text-align: left;">Steps judged unrelated and left out</td>
-<td style="text-align: right;">−</td>
-<td style="text-align: right;">37,275</td>
+<td style="text-align: right;">−37,275</td>
 </tr>
 <tr>
 <td style="text-align: left;">Groups added by an LLM</td>
-<td style="text-align: right;">+</td>
-<td style="text-align: right;">14,453</td>
+<td style="text-align: right;">+14,453</td>
 </tr>
 <tr>
 <td style="text-align: left;">Nodes in the map</td>
-<td style="text-align: right;"></td>
 <td style="text-align: right;">230,135</td>
 </tr>
 </tbody>
