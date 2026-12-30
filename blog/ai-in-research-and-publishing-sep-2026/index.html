@@ -214,7 +214,11 @@
   @font-face { font-family: "LM Roman Caps"; font-weight: 400; font-style: normal; font-display: swap; src: url(/fonts/lmromancaps-regular.woff2) format("woff2"); }
   @font-face { font-family: "LM Roman"; font-weight: 400; font-style: italic; font-display: swap; src: url(/fonts/lmroman-italic.woff2) format("woff2"); }
   html { scrollbar-gutter: stable; }
-  header.site { border-top: 2px solid #000; padding: 3px 0 0; margin: 0 0 2.75rem; border-bottom: 0; font-family: "LM Roman", "Latin Modern Roman", "CMU Serif", "Times New Roman", serif; line-height: 1.55; }
+  /* placed exactly as on the site's own pages: a 37rem column (narrower screens: 1.5rem from each edge, 1rem on phones)
+     whose top sits 4.5rem down (2.5rem on phones); style.css's
+     body has 2.5rem of top padding (1.5rem at 600px and below), and the margins below make up the rest */
+  header.site, header.site * { box-sizing: border-box; }
+  header.site { max-width: min(37rem, calc(100% - 1rem)); border-top: 2px solid #000; padding: 3px 0 0; margin: 2rem auto 2.75rem; border-bottom: 0; font-family: "LM Roman", "Latin Modern Roman", "CMU Serif", "Times New Roman", serif; line-height: 1.55; }
   header.site .inner { border-top: 0.6px solid #000; padding-top: 0.85rem; display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
   header.site a { color: #000; }
   header.site .name { font-family: "LM Roman Caps", serif; font-size: 1rem; letter-spacing: 0.12em; text-decoration: none; }
@@ -235,7 +239,8 @@
   header.site .menu-list a:hover, header.site .menu-list a:focus-visible, header.site .menu-list a[aria-current] { text-decoration: underline; text-decoration-color: #1f6b3a; text-decoration-thickness: 1px; text-underline-offset: 3px; outline: none; }
   header.site .hatch { height: 9px; margin-top: 1rem; border-top: 0.6px solid #000; border-bottom: 0.6px solid #000;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='5' height='5'%3E%3Cpath d='M-1 6L6 -1M-1 1L1 -1M4 6L6 4' stroke='%23161513' stroke-width='0.7'/%3E%3C/svg%3E"); background-size: 5px 5px; }
-  @media (max-width: 560px) { header.site .inner { flex-direction: column; gap: 0.15rem; } }
+  @media (max-width: 600px) { header.site { margin-top: 3rem; } }
+  @media (max-width: 560px) { header.site { margin-top: 1rem; max-width: none; } header.site .inner { flex-direction: column; gap: 0.15rem; } }
   @media print { header.site { display: none; } }
 </style>
 </head>
