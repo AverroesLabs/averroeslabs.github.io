@@ -2,7 +2,7 @@
 
 **Beta test.** This copy of the harness is for beta testing. Each run gives Averroes Labs read access to its private repo, so we can check that the harness works and fix what goes wrong. Nothing is published from the run: its papers stay in the contributor's private repo and will be published later on a dedicated platform.
 
-Harness version 2026-12-30.1-beta. This page is the whole harness. **Part 1 (Setup)** is for the agent the person starts: follow it once, then end your session. **Parts 2 to 5** are for the research agents that setup starts, one pass at a time: Part 2 (Research) is how every pass works, Part 3 (Constraints) what a project may be, Part 4 (Target) what a paper must be, and Part 5 (Style) how to write and draw figures. The **Appendix** holds the small files setup writes out; agents never edit them.
+Harness version 2026-12-30.2-beta. This page is the whole harness. **Part 1 (Setup)** is for the agent the person starts: follow it once, then end your session. **Parts 2 to 5** are for the research agents that setup starts, one pass at a time: Part 2 (Research) is how every pass works, Part 3 (Constraints) what a project may be, Part 4 (Target) what a paper must be, and Part 5 (Style) how to write and draw figures. The **Appendix** holds the small files setup writes out; agents never edit them.
 
 # Part 1: Setup
 
@@ -733,7 +733,7 @@ See the writing style above. In short, the caption says how to read the figure, 
 Setup step 1 (Part 1, "Set up and start") writes each block below to the path after `file=`, by code. Do not edit these files in a run.
 
 ~~~~ file=harness/VERSION
-2026-12-30.1-beta
+2026-12-30.2-beta
 ~~~~
 
 ~~~~ file=harness/defaults.env
@@ -1002,12 +1002,19 @@ FILES = {
     "jobs.csv": ["name", "start", "end", "exit", "cpu_user_s", "cpu_sys_s", "max_rss_mb"],
     "subject-calls.csv": ["time", "model", "duration_s", "input", "cache_write", "cache_read", "output", "cost_usd",
                           "is_error"],
+    # Each pass's usage and cost per model, and what priced it (the Claude Code version, whose built-in API price
+    # table set the cost, or "harness PRICES" for Codex). Cost over tokens gives the prices a paper was costed at,
+    # so costs can be compared or repriced later even after API prices change.
+    "pass-models.csv": ["pass", "model", "input", "cache_write", "cache_read", "output", "cost_usd", "priced_by"],
+    # The API prices the harness itself uses (Codex), USD per million tokens, written when the run starts.
+    "prices.csv": ["model", "input", "cache_write", "cache_read", "output", "harness_version", "source"],
     "resources.csv": ["time", "agent_cpu_s", "jobs_cpu_s", "agent_rss_mb", "jobs_rss_mb", "gpu_util_pct",
                       "gpu_mem_mb", "run_disk_mb"],
 }
 LIMIT_RE = re.compile(r"usage limit|rate limit|limit reached|limit will reset|out of (extra )?usage|quota", re.I)
 # Codex reports tokens, not cost: price them at API rates (USD per million: input, cache write, cached input, output),
 # so usage compares with Claude runs. Longest matching prefix of the model id wins; unknown models get no cost.
+PRICES_SOURCE = "third-party price trackers, December 2026"
 PRICES = {"gpt-6.3-astra": (8.0, 10.0, 0.40, 40.0), "gpt-6.2-astra": (8.0, 10.0, 0.40, 40.0), "gpt-6-luna": (0.10, 0.125, 0.01, 0.50)}
 
 
@@ -1072,6 +1079,12 @@ def init():
         if not os.path.exists(path):
             with open(path, "w") as f:
                 f.write(",".join(header) + "\n")
+            if name == "prices.csv":
+                version = open("harness/VERSION").read().strip() if os.path.exists("harness/VERSION") else ""
+                with open(path, "a") as f:
+                    w = csv.writer(f, lineterminator="\n")
+                    for model, rates in PRICES.items():
+                        w.writerow([model] + list(rates) + [version, PRICES_SOURCE])
 
 
 def append(name, row):
@@ -1242,11 +1255,22 @@ def record_codex_pass(log, start, end, code):
     t0, t1 = time.mktime(time.strptime(start, "%Y-%m-%dT%H:%M:%SZ")), time.mktime(time.strptime(end, "%Y-%m-%dT%H:%M:%SZ"))
     append("passes.csv", [pid, start, end, code, int(failed or code != 0), int(limit), turns, round(t1 - t0), "",
                           cost if cost == "" else round(cost, 4)] + tot + [max(0, len(found) - 1), int(bool(found))])
+    for model, tk in sorted(models.items()):
+        c = codex_cost(model, tk)
+        append("pass-models.csv", [pid, model] + tk + [c if c == "" else round(c, 4), "harness PRICES"])
     if buckets:
         for (minute, source, model), tk in sorted(buckets.items()):
             append("tokens.csv", [minute + "Z", pid, source, model] + tk)
     elif any(tot):
         append("tokens.csv", [start[:16] + "Z", pid, "unattributed", agent()[1] or "codex"] + tot)
+
+
+def claude_version():
+    try:
+        out = subprocess.run(["claude", "--version"], capture_output=True, text=True, timeout=30, stdin=subprocess.DEVNULL).stdout
+        return out.split()[0] if out.split() else ""
+    except (OSError, subprocess.SubprocessError):
+        return ""
 
 
 def record_pass(log, start, end, code):
@@ -1271,6 +1295,9 @@ def record_pass(log, start, end, code):
     pid = os.path.basename(log).rsplit(".", 1)[0]
     limit = d.get("_limit", bool(d.get("is_error") and LIMIT_RE.search(str(d.get("result", "")))))
     stats = d.get("subagent_stats") or {}
+    priced_by = "claude-code " + claude_version()
+    for model, u in sorted(usage.items()):
+        append("pass-models.csv", [pid, model] + tokens(u) + [round(u.get("costUSD", 0) or 0, 4), priced_by])
     append("passes.csv", [pid, start, end, code, int(bool(d.get("is_error"))), int(limit), d.get("num_turns", ""),
                           round(d.get("duration_ms", 0) / 1000), round(d.get("duration_api_ms", 0) / 1000),
                           round(d.get("total_cost_usd", 0), 4)] + totals + [stats.get("spawned", ""), int(bool(found))])
