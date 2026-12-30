@@ -211,8 +211,48 @@
   <meta property="og:type" content="article">
   <meta property="og:image" content="https://averroeslabs.org/blog/legibility-quiz/fig-2-main-result.png">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
+<style id="site-nav-css">
+  @font-face { font-family: "LM Roman Caps"; font-weight: 400; font-style: normal; font-display: swap; src: url(/fonts/lmromancaps-regular.woff2) format("woff2"); }
+  @font-face { font-family: "LM Roman"; font-weight: 400; font-style: italic; font-display: swap; src: url(/fonts/lmroman-italic.woff2) format("woff2"); }
+  html { scrollbar-gutter: stable; }
+  header.site { border-top: 2px solid #000; padding: 3px 0 0; margin: 0 0 2.75rem; border-bottom: 0; font-family: "LM Roman", "Latin Modern Roman", "CMU Serif", "Times New Roman", serif; line-height: 1.55; }
+  header.site .inner { border-top: 0.6px solid #000; padding-top: 0.85rem; display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+  header.site a { color: #000; }
+  header.site .name { font-family: "LM Roman Caps", serif; font-size: 1rem; letter-spacing: 0.12em; text-decoration: none; }
+  header.site .name .logo { display: inline-block; width: 1.6rem; height: 1.6rem; vertical-align: -0.434rem; margin: 0 0.1rem 0 0; }
+  header.site .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  header.site .place { font-size: 0.85rem; font-style: italic; color: #4d4d4d; }
+  header.site .right { display: flex; align-items: baseline; gap: 1.1rem; }
+  header.site a.nav, header.site .menu > summary { font-family: "LM Roman Caps", serif; font-size: 0.9rem; letter-spacing: 0.1em; text-decoration: underline; text-decoration-color: #1f6b3a; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  header.site a.nav[aria-current] { text-decoration: none; }
+  header.site .menu { position: relative; }
+  header.site .menu > summary { list-style: none; cursor: pointer; }
+  header.site .menu > summary::-webkit-details-marker { display: none; }
+  header.site .menu > summary::after { content: ""; display: inline-block; margin-left: 0.35em; vertical-align: 0.12em; border-left: 3.5px solid transparent; border-right: 3.5px solid transparent; border-top: 5px solid #000; }
+  header.site .menu[open] > summary::after { border-top: 0; border-bottom: 5px solid #000; }
+  header.site .menu.current > summary { text-decoration: none; }
+  header.site .menu-list { position: absolute; z-index: 10; top: calc(100% + 0.45rem); left: -0.8rem; min-width: 9rem; padding: 0.35rem 0; background: #fff; border: 0.6px solid #000; }
+  header.site .menu-list a { display: block; padding: 0.25rem 0.8rem; font-family: "LM Roman Caps", serif; font-size: 0.9rem; letter-spacing: 0.1em; text-decoration: none; }
+  header.site .menu-list a:hover, header.site .menu-list a:focus-visible, header.site .menu-list a[aria-current] { text-decoration: underline; text-decoration-color: #1f6b3a; text-decoration-thickness: 1px; text-underline-offset: 3px; outline: none; }
+  header.site .hatch { height: 9px; margin-top: 1rem; border-top: 0.6px solid #000; border-bottom: 0.6px solid #000;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='5' height='5'%3E%3Cpath d='M-1 6L6 -1M-1 1L1 -1M4 6L6 4' stroke='%23161513' stroke-width='0.7'/%3E%3C/svg%3E"); background-size: 5px 5px; }
+  @media (max-width: 560px) { header.site .inner { flex-direction: column; gap: 0.15rem; } }
+  @media print { header.site { display: none; } }
+</style>
 </head>
 <body>
+<header class="site">
+  <div class="inner">
+    <a class="name home" href="/"><img class="logo" src="/favicon.png" alt="" width="26" height="26"><span class="vh">A</span>verroes Labs</a>
+    <span class="right"><a class="nav" href="/blog/" aria-current="page">Blog</a><details class="menu"><summary>Tools</summary><div class="menu-list"><a href="/ai-safety-toc-map/">ToC map</a><a href="/letters/">Letters</a><a href="/safety-at-home/">AI&nbsp;safety@home&nbsp;(beta)</a></div></details><span class="place">Cambridge, Massachusetts</span></span>
+  </div>
+  <div class="hatch" aria-hidden="true"></div>
+</header>
+<script>
+      /* close the Tools menu on a click elsewhere or on Escape */
+      document.addEventListener("click", function (e) { document.querySelectorAll("details.menu[open]").forEach(function (d) { if (!d.contains(e.target)) d.removeAttribute("open"); }); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") document.querySelectorAll("details.menu[open]").forEach(function (d) { d.removeAttribute("open"); d.querySelector("summary").focus(); }); });
+    </script>
 <header id="title-block-header">
 <h1 class="title">Can a Quiz Test Whether a Paper Is Legible to
 Humans?</h1>
