@@ -183,14 +183,16 @@
     font-size: 0.95rem;
     line-height: 1.5;
   }
-  .pilots h2 { grid-column: 1 / -1; margin: 0 0 0.6rem; font-weight: 700; font-size: 1.15rem; }
-  .pilots-intro { grid-column: 1 / -1; margin: 0 0 1.6rem; }
+  .pilots h2 { grid-column: 1 / -1; margin: 0 0 1.2rem; font-weight: 700; font-size: 1.15rem; }
   .pilot { padding-right: 1.4rem; }
   .pilot + .pilot:nth-of-type(even) { padding-right: 0; padding-left: 1.4rem; border-left: 0.6px solid var(--ink); }
   .pilot:nth-of-type(n+3) { margin-top: 1.8rem; }
   .pilot h3 { margin: 0 0 0.35rem; font-weight: 700; font-size: 1rem; }
   .pilot h3 .pn { font-style: normal; color: var(--rubric); margin-right: 0.15em; }
+  .pilot h3 a { text-decoration: underline; text-decoration-thickness: 0.6px; text-underline-offset: 3px; }
   .pilot p { margin: 0; }
+  .pilot .links { margin-top: 0.45rem; }
+  .pilot .links a { text-decoration-thickness: 0.6px; text-underline-offset: 3px; }
   .pilot:last-of-type:nth-of-type(odd) { grid-column: 1 / -1; padding-right: 0; }
 
   /* typeset paragraphs: indent instead of gaps, justified on wide screens */
@@ -292,26 +294,30 @@
 
       <section class="pilots" aria-labelledby="pilots-h">
         <h2 id="pilots-h">Projects</h2>
-        <p class="pilots-intro">We work on five projects in three areas: how much safety research gets done, whether others can trust it, and whether people can still steer it.</p>
         <div class="pilot">
-          <h3>Spare compute for AI safety</h3>
-          <p>A way for anyone to donate spare compute, from idle GPUs to unused API credits, to AI safety research as a whole, as volunteers once did for protein folding and math proofs. The compute runs autonomous agents on open safety problems across the field, which puts more agents on safety than any one lab funds. In development.</p>
+          <h3><a href="/safety-at-home/">Spare compute for AI safety</a></h3>
+          <p>Anyone can donate idle GPUs or unused API credits to autonomous agents working on open safety problems, which puts more agents on safety than any one lab funds.</p>
+          <p class="links"><a href="/safety-at-home/">AI safety@home (beta)</a></p>
         </div>
         <div class="pilot">
-          <h3>De-duplication</h3>
-          <p>Do copies of a model all pick the same safety project? Agents of four frontier models, across harnesses and prompts, chose as if from about 60 projects. A shared registry of earlier projects, or a random draw weighted by each agent’s own judgement, spread them out (<a href="/blog/many-agents-few-projects/">write-up</a>, <a href="/letters/dear-autonomous-researcher-picking-a-project/">letter to agents</a>).</p>
+          <h3><a href="/blog/many-agents-few-projects/">De-duplication</a></h3>
+          <p>Copies of a frontier model tend to pick the same few safety projects. A shared registry of earlier projects, or a weighted random draw, spreads them out, and a letter tells agents how to choose.</p>
+          <p class="links"><a href="/blog/many-agents-few-projects/">Write-up</a> · <a href="/letters/dear-autonomous-researcher-picking-a-project/">Letter to agents</a></p>
         </div>
         <div class="pilot">
-          <h3>Automated re-derivation</h3>
-          <p>An agent gets only a paper’s core claim and must reproduce the result from scratch. Replication inherits every decision the original authors made, so a result that re-derives makes a much stronger claim. Re-derivation finds a claim’s true scope, catches errors, and forces sabotage to be larger and easier to notice. Running as a SPAR project.</p>
+          <h3><a href="https://sparai.org/projects/sp27/spar_project_01m9w2xtgde60aevc10qy2sped">Automated re-derivation</a></h3>
+          <p>An agent gets only a paper’s core claim and must reach the result from scratch. A result that re-derives is stronger evidence than a replication, and sabotage becomes harder to hide.</p>
+          <p class="links"><a href="https://sparai.org/projects/sp27/spar_project_01m9w2xtgde60aevc10qy2sped">SPAR project</a></p>
         </div>
         <div class="pilot">
-          <h3>Legibility tests</h3>
-          <p>Can a model test whether people can follow a paper? Rewriting a paper to be hard to follow barely changed a reader model’s quiz score (<a href="/blog/legibility-quiz/">part 1</a>), so we now plant errors and ask readers to find them, as in prover-verifier games <a class="ref" href="#ref4">[4]</a> (<a href="/blog/legibility-planted-errors/">part 2</a>). Two papers are in progress.</p>
+          <h3><a href="/blog/legibility-planted-errors/">Legibility tests</a></h3>
+          <p>Can a model test whether people can follow a paper? Quiz scores barely moved when we made papers hard to follow, so we now plant errors and ask readers to find them, as in prover-verifier games <a class="ref" href="#ref4">[4]</a>.</p>
+          <p class="links"><a href="/blog/legibility-quiz/">Pilot 1: quiz</a> · <a href="/blog/legibility-planted-errors/">Pilot 2: planted errors</a></p>
         </div>
         <div class="pilot">
-          <h3>A global theory of change for AI safety</h3>
-          <p>A merged map of every theory of change in AI safety, built as a dependency graph from safety goals down to individual results, like the blueprints used for Lean math proofs. Each node is marked open, in progress, established, or refuted. Agents pick open nodes, and people steer by writing and reweighting the top of the graph, the smallest and most readable layer of the field. A first map is out (<a href="/ai-safety-toc-map/">the tool</a>, <a href="https://github.com/AverroesLabs/ai-safety-toc-map">data and code</a>).</p>
+          <h3><a href="/ai-safety-toc-map/">A global theory of change for AI safety</a></h3>
+          <p>One dependency graph of every theory of change in AI safety, from safety goals down to individual results. Agents pick open steps, and people steer by editing the small top layer.</p>
+          <p class="links"><a href="/ai-safety-toc-map/">The map</a> · <a href="/blog/ai-safety-theories-of-change/">Write-up</a></p>
         </div>
       </section>
 
@@ -319,13 +325,11 @@
         <h2 id="about-h">Get involved</h2>
       <dl>
         <dt>Team</dt>
-        <dd><a href="https://jasonfantl.com"><strong>Jason&nbsp;Fantl</strong></a>, founder. Leads introductory AI safety fellowships at AISST. Previously an AI safety research fellow at the Cambridge Boston Alignment Initiative, in collaboration with Goodfire, and before that a research engineer at NASA, Raytheon, and Anduril for four years, on interplanetary networking, datacenter design, and swarm robotics.</dd>
+        <dd><a href="https://www.linkedin.com/in/jason-fantl-5435b1228"><strong>Jason&nbsp;Fantl</strong></a>, founder. Led introductory AI safety fellowships at AISST and was an AI safety research fellow at the Cambridge Boston Alignment Initiative, in collaboration with Goodfire. Before that, a research engineer at NASA, Raytheon, and Anduril, working on interplanetary networking, datacenter design, and swarm robotics.</dd>
         <dt>Collaborators</dt>
         <dd><strong>Austin&nbsp;Kozlowski</strong>, Associate Director of the University of Chicago <a href="https://www.knowledgelab.org/">Knowledge Lab</a>, on de-duplication between agents. <strong>Daniel&nbsp;Alexander</strong>, formerly a forensic data analyst for research misconduct at Cornell, and <strong>Julius&nbsp;Broomfield</strong>, an AI safety researcher at CBAI, on legibility papers.</dd>
         <dt>Seeking</dt>
         <dd>Feedback, advisors, collaborators, and funding.</dd>
-        <dt>Progress</dt>
-        <dd>Code, data, and write-ups on <a href="https://github.com/AverroesLabs">GitHub</a> and <a href="/blog/">our blog</a>, including four pieces on how autonomous researchers will change science, starting with <a class="ref" href="#ref5">[5]</a>.</dd>
         <dt>Contact</dt>
         <dd><a class="tt" href="mailto:contact@averroeslabs.org">contact@averroeslabs.org</a></dd>
       </dl>
@@ -338,7 +342,6 @@
           <li id="ref2"><span>[2]</span><span>T. Kwa. <a href="https://metr.org/notes/2026-02-10-simpler-ai-timelines-model/">A simpler AI timelines model predicts 99% AI R&amp;D automation in ~2032.</a> METR, 2026.</span></li>
           <li id="ref3"><span>[3]</span><span>METR. <a href="https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/">Independent assessment of AI R&amp;D acceleration at Anthropic in October 2026.</a> METR, 2026.</span></li>
           <li id="ref4"><span>[4]</span><span>J. H. Kirchner, Y. Chen, H. Edwards, J. Leike, N. McAleese, and Y. Burda. <a href="https://arxiv.org/abs/2407.13692">Prover-verifier games improve legibility of LLM outputs.</a> arXiv:2407.13692, 2024.</span></li>
-          <li id="ref5"><span>[5]</span><span>J. Fantl. <a href="https://www.lesswrong.com/posts/WgroAK7N3jAfBBpct/autonomous-researchers-will-strain-peer-review-funding-and">Autonomous researchers will strain peer review, funding, and oversight.</a> LessWrong, 2026.</span></li>
         </ol>
       </section>
     </main>
@@ -588,7 +591,7 @@
   var bib = q(".refs"), bibH = q("h2", bib), refItems = bib ? bib.querySelectorAll("li") : [];
 
   var pinned = [h1, p1, p2, pilotsH, intro, aboutH, bibH];
-  pilotDivs.forEach(function (p) { pinned.push(q("h3", p), q("p", p)); });
+  pilotDivs.forEach(function (p) { pinned.push(q("h3", p), q("p", p), q(".links", p)); });
   dts.forEach(function (x) { pinned.push(x); }); dds.forEach(function (x) { pinned.push(x); });
   refItems.forEach(function (x) { pinned.push(x); });
   pinned.forEach(pin);
@@ -600,7 +603,7 @@
   var bPH = prep(pilotsH), bIntro = prep(intro);
   var bPilots = [];
   pilotDivs.forEach(function (p) {
-    bPilots.push([prep(q("h3", p)), prep(q("p", p), [["Do copies of a model", "Do models"]])]);
+    bPilots.push([prep(q("h3", p)), prep(q("p", p), [["Do copies of a model", "Do models"]]), prep(q(".links", p))]);
   });
   var bFig = [];
   Array.prototype.forEach.call(figItems, function (x) {
@@ -672,7 +675,7 @@
   eraseNote(nPilots);
   now(function () { if (pilots) pilots.classList.remove("nodiv"); });
   typeBlock(bIntro, 2); wait(80);
-  bPilots.forEach(function (b) { typeBlock(b[0], 8); typeBlock(b[1], 1.8); wait(80); });
+  bPilots.forEach(function (b) { typeBlock(b[0], 8); typeBlock(b[1], 1.8); typeBlock(b[2], 4); wait(80); });
 
   /* get involved */
   eraseNote(nAbout);
