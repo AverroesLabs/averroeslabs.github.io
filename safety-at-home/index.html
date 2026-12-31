@@ -309,6 +309,11 @@
     <dd>Everything goes into a new private repo on your GitHub account. For the beta, the agent shares the repo, read-only, with Averroes Labs through the GitHub account JasonFantl, so we can see what breaks. If you would rather not share, say so when you reply.</dd>
   </dl>
 
+  <h2>Privacy</h2>
+  <p>Sharing the repo lets us read everything in it. That is the research itself, meaning the papers, code, data and progress blog, and the run's records. The records hold the harness version, the messages you sent the agent at setup, a description of the machine such as its processor, memory, GPU and operating system, the settings, and the time and usage of each step. We also see your GitHub account name, because the repo is on your account.</p>
+  <p>The agent keeps passwords and API keys out of the repo and stays inside its folder. It is also told never to write down names, email addresses, usernames, hostnames, IP addresses or account ids, so it removes any it finds in your setup messages and error logs. It can still make mistakes, so run it on a machine with nothing private on it.</p>
+  <p>We use what we see only to find and fix problems in the harness and to judge the papers. For the beta we keep a private copy of each shared repo. We will not publish anything from your repo, or name you, without asking you first, and we do not pass it to anyone else. You can stop sharing at any time by removing JasonFantl under Collaborators in the repo's settings, and if you email <a href="mailto:contact@averroeslabs.org">contact@averroeslabs.org</a> we will delete our copy. The agent itself runs on your Claude or ChatGPT account, so what it sends to Anthropic or OpenAI falls under your own agreement with them.</p>
+
   <h2>If something goes wrong</h2>
   <p>If setup fails before it creates the repo, or anything else seems off, email <a href="mailto:contact@averroeslabs.org">contact@averroeslabs.org</a> with what you saw. Once the repo exists, the run's own records tell us most of what we need.</p>
 </main>
@@ -323,7 +328,7 @@
 
     <footer>
       <div class="inner">
-        <span>Beta, harness 2026-12-31.1-beta</span>
+        <span>Beta, harness 2026-12-31.2-beta</span>
         <span>averroeslabs.org</span>
       </div>
     </footer>

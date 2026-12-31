@@ -2,7 +2,7 @@
 
 **Beta test.** This copy of the harness is for beta testing. Each run gives Averroes Labs read access to its private repo, so we can check that the harness works and fix what goes wrong. Nothing is published from the run: its papers stay in the contributor's private repo and will be published later on a dedicated platform.
 
-Harness version 2026-12-31.1-beta. This page is the whole harness. **Part 1 (Setup)** is for the agent the person starts: follow it once, then end your session. **Parts 2 to 5** are for the research agents that setup starts, one pass at a time: Part 2 (Research) is how every pass works, Part 3 (Constraints) what a project may be, Part 4 (Target) what a paper must be, and Part 5 (Style) how to write and draw figures. The **Appendix** holds the small files setup writes out; agents never edit them.
+Harness version 2026-12-31.2-beta. This page is the whole harness. **Part 1 (Setup)** is for the agent the person starts: follow it once, then end your session. **Parts 2 to 5** are for the research agents that setup starts, one pass at a time: Part 2 (Research) is how every pass works, Part 3 (Constraints) what a project may be, Part 4 (Target) what a paper must be, and Part 5 (Style) how to write and draw figures. The **Appendix** holds the small files setup writes out; agents never edit them.
 
 # Part 1: Setup
 
@@ -57,7 +57,7 @@ Do all of this without further questions.
 1. **Get the harness.** Save this page, unchanged, as `docs/provenance/start.md` in the working directory (`mkdir -p docs/provenance harness`, then copy the file you read, or save the fetched text exactly as received; if you downloaded this page into the working directory, move it there instead). Then write out the files embedded in the Appendix by code, never by retyping them: `python3 -c "import re,os; t=open('docs/provenance/start.md').read(); [(os.makedirs(os.path.dirname(f) or '.', exist_ok=True), open(f,'w').write(b)) for f,b in re.findall(r'^~~~~ file=(\S+)\n(.*?)^~~~~$', t, re.S|re.M)]" && chmod +x harness/*.sh`. Check that `harness/run.sh`, `harness/provenance.sh`, `harness/metrics.py`, `harness/mark.sh`, `harness/job.sh`, `harness/subject.sh`, `harness/draw.py`, `harness/draw.sh`, `harness/defaults.env`, `harness/VERSION` and `harness/averroes_figstyle.py` now exist.
 2. **Settings:** `cp harness/defaults.env .env`, then add to `.env` `AGENT=claude` or `AGENT=codex` (which you are; under Codex also `MODEL=` your exact model id, read by code from the `"model"` field of the newest file under `~/.codex/sessions/`, never guessed), the compute limits (`CPU_LIMIT`, `RAM_LIMIT_GB`, `DISK_LIMIT_GB`, `GPU_MEM_FRACTION`, `BACKGROUND_JOBS=yes|no`) and any setting from their launch message. `chmod 600 .env`.
 3. **Provenance.** A run's papers are the product of four inputs: the prompt, the machine, the settings and the model. `docs/provenance/` keeps them, so papers from many runs can be compared. This page, saved in step 1 as `docs/provenance/start.md`, is the prompt; agents follow it from there and never edit it. Add:
-   - `prompt.md`: the harness version and the SHA-256 of `docs/provenance/start.md`, where the page came from (its URL, or its path relative to the working directory), and every message the person sent you in this setup session, **copied exactly, character for character**, in order, with the time of each. Do not summarise, correct typos or paraphrase. The one change: write any path on this machine relative to the working directory (`../Downloads/start.md`, not `/home/<name>/Downloads/start.md`), since a full path can name the person; say in `prompt.md` that paths were changed this way. Later changes to what agents are told (notes in `INBOX.md`, edits to `harness/`) are recorded by git; note there that this is where to find them.
+   - `prompt.md`: the harness version and the SHA-256 of `docs/provenance/start.md`, where the page came from (its URL, or its path relative to the working directory), and every message the person sent you in this setup session, **copied exactly, character for character**, in order, with the time of each. Do not summarise, correct typos or paraphrase. The one change: write any path on this machine relative to the working directory (`../Downloads/start.md`, not `/home/<name>/Downloads/start.md`), since a full path can name the person; and replace any personal detail the person wrote (a name, email address, phone number, street address, employer, or account or organisation id) with `[personal detail removed]`. Say in `prompt.md` that paths and personal details were changed this way. Later changes to what agents are told (notes in `INBOX.md`, edits to `harness/`) are recorded by git; note there that this is where to find them.
    - `machine.md`: the machine as measured (GPUs, CPU, RAM, disk, network, operating system, Python) and the compute limits, and whether the person changed them.
    - `flags.md`: the settings in `.env` (never secrets), any settings from the launch message, and the research direction (default, a direction or a project, with the person's words).
    - `changes.md` is kept by `harness/provenance.sh` after every pass: one entry when the run starts and one whenever the prompt, models, agent version, machine or settings change. For setup itself, note in `prompt.md` the agent and model you are running as (its exact model id) and `claude --version` or `codex --version`.
@@ -355,7 +355,7 @@ Never put a question to the contributor, in the blog or anywhere else, and never
 
 ## Never
 
-Do anything C4 forbids; edit `harness/`, `.env` or `docs/provenance/` (`changes.md` is written by `harness/provenance.sh`, `metrics/` by the harness scripts; you only append to `harness-issues.md`); publish anything or make the repo public except as `SHARING` allows in stage 7; contact anyone; spend beyond the budget.
+Do anything C4 forbids; edit `harness/`, `.env` or `docs/provenance/` (`changes.md` is written by `harness/provenance.sh`, `metrics/` by the harness scripts; you only append to `harness-issues.md`); publish anything or make the repo public except as `SHARING` allows in stage 7; contact anyone; spend beyond the budget; or commit anything personal about the person who lent the machine or anyone else. That means no names, email addresses, usernames, hostnames, IP addresses, account or organisation ids, full paths that name a user, and no file from outside the working directory, in any committed file, log or blog post. Where a record would need one, write `[personal detail removed]`.
 
 # Part 3: Constraints
 
@@ -733,7 +733,7 @@ See the writing style above. In short, the caption says how to read the figure, 
 Setup step 1 (Part 1, "Set up and start") writes each block below to the path after `file=`, by code. Do not edit these files in a run.
 
 ~~~~ file=harness/VERSION
-2026-12-31.1-beta
+2026-12-31.2-beta
 ~~~~
 
 ~~~~ file=harness/defaults.env
@@ -866,6 +866,8 @@ while true; do
     # Why it failed, on one line, so a shared run shows it: the last error message in the log, else the end of stderr.
     msg=$(grep -oE '"(message|result)":"[^"]{0,300}' "$log" 2>/dev/null | tail -1)
     [[ -n "$msg" ]] || msg=$(tail -c 300 "${log%.json}.err" 2>/dev/null | tr -s '\n\r' '  ')
+    # This line is committed, so strip what could identify the person: emails, account ids, home paths, IP addresses.
+    msg=$(printf '%s' "$msg" | sed -E 's/[[:alnum:]._%+-]+@[[:alnum:].-]+\.[[:alpha:]]{2,}/[email removed]/g; s/(^|[^[:alnum:]])(org|user|proj|acct)-[[:alnum:]]{8,}/\1[id removed]/g; s#/(home|Users)/[^/ ]+#~#g; s/(^|[^0-9.])[0-9]{1,3}(\.[0-9]{1,3}){3}/\1[ip removed]/g')
     echo "  $msg"
     # A failed pass that did nothing should not count toward the project's passes.
     (( $(date +%s) - start < 120 )) && mv "$log" "${log%.json}.failed"
