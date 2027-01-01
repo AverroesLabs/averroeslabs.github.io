@@ -2,7 +2,7 @@
 
 **Beta test.** This copy of the harness is for beta testing. Each run gives Averroes Labs read access to its private repo, so we can check that the harness works and fix what goes wrong. Nothing is published from the run: its papers stay in the contributor's private repo and will be published later on a dedicated platform.
 
-Harness version 2026-12-31.2-beta. This page is the whole harness. **Part 1 (Setup)** is for the agent the person starts: follow it once, then end your session. **Parts 2 to 5** are for the research agents that setup starts, one pass at a time: Part 2 (Research) is how every pass works, Part 3 (Constraints) what a project may be, Part 4 (Target) what a paper must be, and Part 5 (Style) how to write and draw figures. The **Appendix** holds the small files setup writes out; agents never edit them.
+Harness version 2027-01-01.1-beta. This page is the whole harness. **Part 1 (Setup)** is for the agent the person starts: follow it once, then end your session. **Parts 2 to 5** are for the research agents that setup starts, one pass at a time: Part 2 (Research) is how every pass works, Part 3 (Constraints) what a project may be, Part 4 (Target) what a paper must be, and Part 5 (Style) how to write and draw figures. The **Appendix** holds the small files setup writes out; agents never edit them.
 
 # Part 1: Setup
 
@@ -195,6 +195,8 @@ Check the machine as C1 says against `docs/provenance/machine.md` (update it if 
 
 **Mark:** `harness/mark.sh <project> select` before anything else in this stage.
 
+If `docs/exploratory.md` has a queued candidate, none of the run's last three projects was exploratory, and the person did not name a specific project, run the candidate instead of the steps below (stage 5, "Exploratory projects").
+
 First read the research direction in `docs/provenance/flags.md`, recorded at setup (Part 1); most contributors leave it at the default:
 
 - **Default:** follow all the steps below.
@@ -288,7 +290,7 @@ As each result lands, replace its mock: the figure is redrawn from real data wit
    - **Is it known?** Search for it. A known effect is not a surprise, though a known effect in a new setting can be.
    - **Does it matter?** It needs its own theory of change that passes C3. Surprising is not enough on its own; it has to bear on catastrophic risk.
    - **Can it be settled here?** It must become one scoped question with one metric (C2), testable on the held-out confirmation set or on new data within the effort budget left.
-3. **Decide,** and record the decision in `docs/decisions.md`. Pursue it if it passes all four and would make a better paper than the original question. Otherwise keep it in `docs/surprises.md` and carry on.
+3. **Decide,** and record the decision in `docs/decisions.md`. Pursue it if it passes all four and would make a better paper than the original question. If it fails only "Does it matter?", test it for an exploratory project (below) before setting it aside. Otherwise keep it in `docs/surprises.md` and carry on.
 4. **Pursue it as a new project,** with the same discipline as the first one. The data suggested it, so it is a hypothesis, not yet a result:
    - write the new question in `docs/project.md`, with its theory of change and smallest effect that matters;
    - write both mock papers for it and pass the stage 3 gate again;
@@ -298,6 +300,20 @@ As each result lands, replace its mock: the figure is redrawn from real data wit
 
 Each change of purpose is preregistered and confirmed separately, and the paper reports all of them. If a surprise passes triage but there is not enough effort budget left to confirm it, do not put it in the paper as a finding: mention it only as a clearly labelled unconfirmed observation, and list it in `SUMMARY.md` as an open lead for future runs.
 
+**Exploratory projects.** The theory-of-change test favours work whose payoff can be argued in advance, yet much of what science later finds important starts as an observation nobody can explain yet. So a surprise that fails only "Does it matter?" may become a project of its own, judged by how strange it is instead of by its theory of change.
+
+1. **Test how strange it is.** It qualifies only if all of these hold, each recorded in `docs/surprises.md`:
+   - **Nobody predicted it.** The real result falls outside both mock outcomes, expected and null. Then give a fresh subagent only the setup (models, data, procedure and metric; not the result or your notes) and ask it to predict the result as a range. The observed result must fall outside that range.
+   - **It reproduces** on a new seed or new data, not only on the data where you saw it.
+   - **It is not a bug or an artefact.** It survives the bug checks in the triage above, and a second fresh subagent, given the raw outputs and the code, fails to explain it away.
+   - **It is not explained in print.** A literature search finds no published account of it.
+
+   It need not be about AI, or have any clear bearing on safety. It turned up in a safety experiment, which is closeness enough; the point of exploratory work is that nobody knows where a discovery will lead.
+2. **Queue it** in the run-level `docs/exploratory.md`: the observation, the checks it passed and the project it came from. Finish the current project first.
+3. **Run it as the next project,** instead of the draw in stage 1, only if none of the run's last three projects was exploratory; otherwise it stays queued. Take the oldest queued candidate that still passes the checks, and record the choice in `docs/project.md` and `docs/decisions.md`.
+4. **Keep it small:** an effort estimate of at most half of `MAX_PROJECT_PASSES`. The stages are the same. The question is what produces the effect and where it holds; the mock reports for "the effect holds up" and "it goes away" stand in for the expected and null papers; and it is preregistered and tested on data that did not suggest it.
+5. **Write it as an exploratory report** (Part 4). It describes the effect and weighs candidate explanations, and claims no safety consequence beyond saying the effect is unexplained. Its `SUMMARY.md` lists what a goal-driven follow-up would test, as an open lead a later draw can pick up on its merits.
+
 At the end of every pass in this stage, the paper builds and reads as a coherent paper with whatever is real so far.
 
 ### 6. Final review and revise (15%)
@@ -306,7 +322,7 @@ At the end of every pass in this stage, the paper builds and reads as a coherent
 
 Check that the work is still new: search again for papers on the same question published since stage 2, and cite or respond to any you find. Check that nothing mock remains: `grep -r mock paper/` finds only the macro definition, `data/mock/` is empty or gone, and no figure carries the stamp. Then start a fresh subagent as a reviewer with only the PDF, the repo and Part 4 (Target), and ask it to act as a critical workshop reviewer: list major and minor issues, check each item of the quality bar, judge whether the theory of change still holds given the actual results, and try to rebuild three numbers from scripts. Separately, give a second fresh subagent only the title, abstract and Figure 1 and ask it to state the main result; if it gets it wrong, fix the figure or abstract. Ask the reviewer to grade the writing against the writing style (Part 5) and mark every passage to cut. Save its review to `docs/review-1.md`. Fix the major issues or state them as limitations. Run a second reviewer if the first found major issues. Fill `docs/final-checks.md`, one line per quality-bar item.
 
-**Independent check before publishing.** Then give one more fresh subagent only the PDF, C3 and search tools, and nothing from the project's own notes or reviews. It states the paper's question in one sentence, runs its own literature search ("How to research well") and lists the closest prior works and anything the paper missed, checks the three citations that matter most to the novelty and motivation claims against their sources, rates the theory of change strong, moderate or weak against C3 with its weakest link, and gives a verdict: publish, publish with fixes, or not worth publishing (always so if the theory of change is weak or the paper makes no meaningful progress on its route). Save it to `docs/review-independent.md`. Fix what it finds and cite what it found. If its verdict is "not worth publishing", the paper does not go to `publications/`: record why in `docs/decisions.md` and `SUMMARY.md`, tag the project `project-NNNN-not-published`, and start the next project.
+**Independent check before publishing.** Then give one more fresh subagent only the PDF, C3 and search tools, and nothing from the project's own notes or reviews. It states the paper's question in one sentence, runs its own literature search ("How to research well") and lists the closest prior works and anything the paper missed, checks the three citations that matter most to the novelty and motivation claims against their sources, rates the theory of change strong, moderate or weak against C3 with its weakest link, and gives a verdict: publish, publish with fixes, or not worth publishing (always so if the theory of change is weak or the paper makes no meaningful progress on its route). For an exploratory report it judges the strangeness checks instead of the theory of change, and the verdict is "not worth publishing" if known work, an artefact or a prediction a careful researcher would make explains the effect. Save it to `docs/review-independent.md`. Fix what it finds and cite what it found. If its verdict is "not worth publishing", the paper does not go to `publications/`: record why in `docs/decisions.md` and `SUMMARY.md`, tag the project `project-NNNN-not-published`, and start the next project.
 
 ### 7. Finish (5%)
 
@@ -467,7 +483,7 @@ Write the theory of change as a chain, one link per line:
 5. **Action:** the concrete step that capability lets someone take, which itself lowers risk. Examples: measured trends in what AI can do let policy set thresholds that trigger a slowdown; interpretability lets developers make models safe by design, or gives monitors that stop dangerous actions as they happen; a replication confirms or corrects a result that safety work builds on, so what rests on it is sound or gets fixed.
 6. **Risk reduced:** which catastrophic risk that action lowers, and how.
 
-A project passes only if the points below hold (a replication is judged by "Replications" below instead). Rate the theory of change **strong** only if every point holds clearly; **moderate** if they hold but the step is marginal or beside the route; **weak** otherwise. Only strong passes.
+A project passes only if the points below hold (a replication is judged by "Replications" below instead, and an exploratory project by its strangeness checks in Part 2, stage 5, "Exploratory projects"). Rate the theory of change **strong** only if every point holds clearly; **moderate** if they hold but the step is marginal or beside the route; **weak** otherwise. Only strong passes.
 
 - **Every link is concrete and plausible, and the chain ends in an action.** Name the action, the steps between this result and it, and where on the chain the project sits: anywhere from far upstream to the action itself, as long as each step leads to the next. No link rests on "this could help understand models better" or "this informs future work"; a chain that stops at better understanding fails.
 - **The result matters whichever way it comes out.** If a positive and a negative result would leave everyone doing the same thing, the project has no pathway, however clean the experiment.
@@ -534,6 +550,10 @@ The run ends with a short, high-quality research paper and the repo that backs i
 ## Replication reports
 
 A replication may be written up as a short report instead of a full paper: 1 to 2 pages of main text, same format and quality bar. It states the claim tested (quoted, with its source and the number it reported), who relies on it, what was run (the original setup and every difference from it), the verdict (replicated, partly replicated or not replicated, by a rule fixed in the preregistration from the original's own interval or effect size), the key figure comparing original and replication, and what the verdict means for the named reader. The stages are the same, scaled down: the mock reports for "replicated" and "not replicated" stand in for the expected and null papers.
+
+## Exploratory reports
+
+An exploratory project (Part 2, stage 5) is written as an exploratory report: 1 to 3 pages of main text, same format. The title begins "Exploratory:", and the first paragraph says it reports an unexplained observation, not a result with a theory of change. It states what was seen and in which project, the strangeness checks it passed (including the blind prediction it fell outside), the confirmation test as the key figure, the candidate explanations and which ones the data rule out, and what a goal-driven follow-up would test. The quality bar applies, except that "A named reader", "Motivation is clear on page 1" and "Theory of change stated and honest" become one check: the report claims no safety consequence beyond saying the effect is unexplained, and names who would most want to explain it. Its row in `publications/README.md` is marked **exploratory**.
 
 ## Quality bar
 
@@ -733,7 +753,7 @@ See the writing style above. In short, the caption says how to read the figure, 
 Setup step 1 (Part 1, "Set up and start") writes each block below to the path after `file=`, by code. Do not edit these files in a run.
 
 ~~~~ file=harness/VERSION
-2026-12-31.2-beta
+2027-01-01.1-beta
 ~~~~
 
 ~~~~ file=harness/defaults.env
